@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wong Family Japan 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+JP:wght@300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#1a1410; --paper:#f5f0e8; --gold:#b8960c; --red:#8b1a1a;
+    --muted:#6b5f50; --line:rgba(26,20,16,0.12); --card-bg:#faf7f2;
+    --kid:#c2410c; --adult:#1e4d5c; --both:#4a5d23; --food:#5c2d0a;
+    --rest:#4a3060; --transport:#2d4a4a; --work:#2d4a6e;
+    --koyo:#a8431a; --illum:#7a5c1f;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Cormorant Garamond',serif; background:var(--paper); color:var(--ink); min-height:100vh;
+    background-image:radial-gradient(ellipse at 20% 0%,rgba(184,150,12,0.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(139,26,26,0.04) 0%,transparent 50%); }
+  .header { text-align:center; padding:56px 20px 30px; border-bottom:1px solid var(--line); position:relative; }
+  .header::before { content:'旅'; position:absolute; top:16px; left:50%; transform:translateX(-50%); font-family:'Noto Serif JP',serif; font-size:170px; color:rgba(184,150,12,0.05); line-height:1; pointer-events:none; }
+  .header-inner { position:relative; z-index:1; }
+  .trip-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  .trip-title { font-size:clamp(34px,6vw,60px); font-weight:300; line-height:1.1; margin-bottom:8px; }
+  .trip-title em { font-style:italic; color:var(--gold); }
+  .trip-subtitle { font-family:'Noto Serif JP',serif; font-size:14px; color:var(--muted); font-weight:300; margin-bottom:22px; }
+  .trip-meta { display:flex; justify-content:center; gap:34px; flex-wrap:wrap; }
+  .meta-value { font-size:24px; font-weight:600; display:block; }
+  .meta-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+  .season-banner { text-align:center; font-style:italic; font-size:15px; color:var(--koyo); padding:14px 20px; border-bottom:1px solid var(--line); background:rgba(168,67,26,0.04); }
+  .season-banner .jp { font-family:'Noto Serif JP',serif; color:var(--muted); }
+  .verify-note { font-size:12.5px; line-height:1.7; color:var(--muted); background:rgba(168,67,26,0.06); border:1px solid var(--line); border-radius:8px; margin:14px 20px 0; padding:10px 14px; }
+  .risk-note { margin:12px 20px 0; padding:14px 16px; border:1px solid var(--line); border-radius:8px; background:var(--card-bg); }
+  .risk-title { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+  .risk-item { font-size:12.5px; line-height:1.75; color:var(--ink); margin-bottom:8px; }
+  .risk-item:last-child { margin-bottom:0; }
+  .risk-item strong { color:var(--koyo); }
+  .day-tldr { font-size:14px; line-height:1.7; color:var(--ink); background:rgba(168,67,26,0.05); border-left:3px solid var(--koyo); border-radius:0 6px 6px 0; margin:0 0 14px; padding:9px 14px; }
+  .day-tldr::before { content:'今日重點 · '; color:var(--koyo); font-weight:600; }
+  .legend { display:flex; justify-content:center; gap:16px; padding:14px 20px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .legend-item { display:flex; align-items:center; gap:6px; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+  .legend-dot { width:9px; height:9px; border-radius:50%; }
+  .nav { display:flex; justify-content:center; gap:0; padding:14px 20px; flex-wrap:wrap; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--paper); z-index:100; box-shadow:0 2px 20px rgba(26,20,16,0.06); }
+  .nav-btn { padding:8px 12px; background:transparent; border:1px solid var(--line); color:var(--muted); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; transition:all 0.2s; margin:2px; border-radius:2px; }
+  .nav-btn:hover,.nav-btn.active { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .nav-btn.special { border-color:var(--gold); color:var(--gold); }
+  .nav-btn.special.active { background:var(--gold); color:var(--paper); border-color:var(--gold); }
+  .main { max-width:920px; margin:0 auto; padding:0 20px 80px; }
+  .section { display:none; } .section.active { display:block; }
+  .dest-header { padding:44px 0 18px; border-bottom:1px solid var(--line); margin-bottom:24px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; }
+  .dest-kanji { font-family:'Noto Serif JP',serif; font-size:46px; font-weight:300; color:rgba(26,20,16,0.12); line-height:1; flex-shrink:0; }
+  .dest-name { font-size:34px; font-weight:300; line-height:1; margin-bottom:4px; }
+  .dest-name em { font-style:italic; color:var(--gold); }
+  .dest-hotel { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); }
+  .dest-dates { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); text-align:right; }
+  .dest-nights { font-size:28px; font-weight:300; display:block; text-align:right; }
+  .day-card { margin-bottom:16px; border:1px solid var(--line); border-radius:3px; background:var(--card-bg); overflow:hidden; transition:box-shadow 0.2s; animation:fadeUp 0.4s ease both; }
+  .day-card:hover { box-shadow:0 4px 24px rgba(26,20,16,0.08); }
+  .day-header { display:flex; align-items:center; gap:14px; padding:13px 18px; cursor:pointer; border-bottom:1px solid var(--line); background:rgba(26,20,16,0.02); user-select:none; }
+  .day-number { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; min-width:60px; }
+  .day-date { font-size:18px; font-weight:400; flex:1; }
+  .day-note { font-size:12px; font-style:italic; color:var(--muted); text-align:right; }
+  .day-toggle { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); transition:transform 0.2s; }
+  .day-toggle.open { transform:rotate(90deg); }
+  .day-body { padding:18px; display:none; } .day-body.open { display:block; }
+  .time-block { display:flex; gap:14px; margin-bottom:15px; align-items:flex-start; }
+  .time-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:1px; color:var(--muted); min-width:60px; padding-top:3px; text-align:right; }
+  .time-bar { width:3px; border-radius:2px; flex-shrink:0; align-self:stretch; }
+  .bar-kid{background:var(--kid);} .bar-adult{background:var(--adult);} .bar-both{background:var(--both);}
+  .bar-food{background:var(--food);} .bar-rest{background:var(--rest);} .bar-transport{background:var(--transport);} .bar-work{background:var(--work);}
+  .bar-koyo{background:var(--koyo);} .bar-illum{background:var(--illum);}
+  .time-content { flex:1; }
+  .time-title { font-size:16px; font-weight:400; margin-bottom:3px; }
+  .time-title .jp { font-family:'Noto Serif JP',serif; font-weight:300; color:var(--muted); font-size:14px; }
+  .time-desc { font-size:13px; font-style:italic; color:var(--muted); line-height:1.5; }
+  .time-tag { display:inline-block; margin-top:6px; margin-right:5px; padding:2px 8px; font-family:'DM Mono',monospace; font-size:8px; letter-spacing:1px; text-transform:uppercase; border-radius:2px; color:var(--paper); }
+  .tag-kid{background:var(--kid);} .tag-adult{background:var(--adult);} .tag-both{background:var(--both);}
+  .tag-food{background:var(--food);} .tag-rest{background:var(--rest);} .tag-transport{background:var(--transport);} .tag-work{background:var(--work);}
+  .tag-hands{background:transparent;color:var(--kid);border:1px solid var(--kid);}
+  .tag-book{background:var(--red);}
+  .tag-koyo{background:var(--koyo);} .tag-illum{background:var(--illum);}
+  .tag-blog{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+  .food-note { margin-top:8px; padding:8px 12px; background:rgba(92,45,10,0.06); border-left:2px solid var(--food); font-size:12px; font-style:italic; color:var(--food); border-radius:0 3px 3px 0; }
+  .food-note strong { font-style:normal; font-weight:600; }
+  .nap-note { margin-top:8px; padding:6px 12px; background:rgba(74,48,96,0.06); border-left:2px solid var(--rest); font-size:11px; font-style:italic; color:var(--rest); border-radius:0 3px 3px 0; }
+  .intro-card { background:var(--card-bg); border:1px solid var(--line); border-radius:3px; padding:22px; margin-bottom:22px; }
+  .intro-title { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  .intro-text { font-size:15px; line-height:1.6; }
+  .intro-text strong { color:var(--gold); font-weight:600; }
+  .intro-card.manifesto { background:linear-gradient(180deg, rgba(168,67,26,0.05), var(--card-bg)); border-left:3px solid var(--koyo); padding:26px 24px; }
+  .intro-card.manifesto .intro-text { font-size:15.5px; line-height:1.9; color:var(--ink); }
+  .zen-line { font-family:'Noto Serif JP',serif; font-size:13px; color:var(--muted); font-style:italic; margin-top:10px; }
+  /* overview */
+  .ov-flow { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px; margin-bottom:28px; }
+  .ov-chip { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:1px; text-transform:uppercase; padding:5px 9px; border:1px solid var(--line); border-radius:2px; color:var(--muted); white-space:nowrap; }
+  .ov-chip.ov-city { color:var(--ink); border-color:var(--gold); background:rgba(184,150,12,0.05); }
+  .ov-arrow { color:var(--gold); font-size:11px; padding:0 1px; }
+  .ov-section-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin:28px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  .ov-table { width:100%; border-collapse:collapse; background:var(--card-bg); border:1px solid var(--line); border-radius:3px; overflow:hidden; }
+  .ov-table thead th { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); background:rgba(26,20,16,0.02); font-weight:400; }
+  .ov-table td { padding:11px 12px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:middle; }
+  .ov-table tbody tr:last-child td { border-bottom:none; }
+  .ov-table tbody tr:hover { background:rgba(184,150,12,0.04); }
+  .ov-date { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); white-space:nowrap; }
+  .ov-n { font-size:18px; font-weight:600; color:var(--gold); text-align:center; width:44px; }
+  .ov-table .jp { font-family:'Noto Serif JP',serif; font-size:12px; color:var(--muted); }
+  .ov-status { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:1px; text-transform:uppercase; white-space:nowrap; text-align:right; }
+  .ov-status.ok { color:var(--both); }
+  .ov-status.todo { color:var(--red); }
+  .ov-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:26px; }
+  .ov-card { border:1px solid var(--line); border-radius:3px; background:var(--card-bg); padding:16px 12px; text-align:center; }
+  .ov-card-k { font-family:'Noto Serif JP',serif; font-size:22px; margin-bottom:6px; }
+  .ov-card-v { font-size:16px; font-weight:600; }
+  .ov-card-l { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-top:4px; line-height:1.4; }
+  /* checklist */
+  .progress-wrap { margin:0 0 26px; }
+  .progress-track { height:6px; background:rgba(26,20,16,0.08); border-radius:3px; overflow:hidden; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,var(--gold),#d4af37); width:0%; transition:width 0.4s ease; }
+  .progress-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); margin-top:8px; text-transform:uppercase; }
+  .check-group { margin-bottom:26px; border:1px solid var(--line); border-radius:3px; background:var(--card-bg); overflow:hidden; }
+  .check-group-head { padding:14px 18px; border-bottom:1px solid var(--line); background:rgba(26,20,16,0.02); display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .check-group-title { font-size:18px; font-weight:400; }
+  .check-group-when { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--red); }
+  .check-watchout { font-size:13px; font-style:italic; color:var(--muted); padding:10px 18px 4px; line-height:1.5; }
+  .check-item { display:flex; gap:12px; padding:11px 18px; border-top:1px solid var(--line); align-items:flex-start; cursor:pointer; transition:background 0.15s; }
+  .check-item:hover { background:rgba(184,150,12,0.04); }
+  .check-box { width:18px; height:18px; border:1.5px solid var(--muted); border-radius:3px; flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center; transition:all 0.2s; font-size:12px; color:transparent; }
+  .check-item.done .check-box { background:var(--gold); border-color:var(--gold); color:var(--paper); }
+  .check-text { font-size:14px; line-height:1.45; transition:opacity 0.2s; }
+  .check-item.done .check-text { opacity:0.45; text-decoration:line-through; }
+  .check-text .jp { font-family:'Noto Serif JP',serif; color:var(--muted); font-size:13px; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
+  @media (max-width:600px) {
+    .dest-header { flex-direction:column; align-items:flex-start; }
+    .dest-dates,.dest-nights { text-align:left; }
+    .day-note { display:none; } .trip-meta { gap:18px; }
+    .ov-cards { grid-template-columns:repeat(2,1fr); }
+    .ov-table { font-size:13px; display:block; overflow-x:auto; white-space:nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <p class="trip-label">Wong 家族 · 2026年11月19日 – 12月31日</p>
+    <h1 class="trip-title">日本<br><em>冬季之旅</em></h1>
+    <p class="trip-subtitle">家族・紅葉・雪・禅 — reunion · koyo · ski · zen</p>
+    <div class="trip-meta">
+      <div><span class="meta-value">43</span><span class="meta-label">晚</span></div>
+      <div><span class="meta-value">4+2</span><span class="meta-label">家庭</span></div>
+      <div><span class="meta-value">9</span><span class="meta-label">站</span></div>
+      <div><span class="meta-value">和食</span><span class="meta-label">全程日式料理</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="season-banner">
+  一趟以<strong>家族團聚、紅葉、滑雪與禪</strong>為主題的旅程——順著季節,從最後的秋色走入深雪。
+</div>
+
+<div class="verify-note">⚠️ 出發前請再確認:2026 年各點燈日期、餐廳營業與訂位、未訂的航班(名古屋→新千歲)、滑雪學校開放與報名時間。本行程多數資訊以 2025 年資料估計,細節可能變動。</div>
+
+<div class="risk-note">
+  <div class="risk-title">風險與備案</div>
+  <div class="risk-item"><strong>紅葉季末</strong> — 11/23 抵京都已屬楓季尾聲,部分景點可能落葉。出發前一週查紅葉預報,真如堂夜楓等核心體驗保留彈性,謝了就改室內或溫泉。</div>
+  <div class="risk-item"><strong>北陸/北海道降雪</strong> — 12 月白川鄉、新雪谷可能遇暴風雪,影響包車與接駁。白川鄉一日遊備好「金澤市區備案」(近江町、忍者寺、21 世紀美術館);新雪谷段預留一天純室內(Galaxy of Kidz、套房溫泉)。</div>
+  <div class="risk-item"><strong>體力管理</strong> — 43 晚 9 站,對 Sora 與長輩都是挑戰。名古屋段(12/22–25)刻意排輕,為新雪谷滑雪養力;每天的下午外出都可跳過,不必「一定要完成」。</div>
+  <div class="risk-item"><strong>餐飲預訂</strong> — 高級料亭、螃蟹會席、鰻魚飯名店旺季需提前 3–6 個月訂。建議另開一張「訂位追蹤表」,記下各店可訂日與取消政策(見行前清單)。</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:var(--kid)"></span>孩子最愛</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--adult)"></span>大人享受</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--both)"></span>全家同樂</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--koyo)"></span>紅葉</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--illum)"></span>夜間點燈</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--food)"></span>和食</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--paper);border:2px solid var(--gold)"></span>部落格推薦</div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection(event,'overview')">總覽</button>
+  <button class="nav-btn special" onclick="showSection(event,'checklist')">✦ 準備清單</button>
+  <button class="nav-btn" onclick="showSection(event,'tokyo1')">東京 I</button>
+  <button class="nav-btn" onclick="showSection(event,'kyoto')">京都</button>
+  <button class="nav-btn" onclick="showSection(event,'yamashiro')">山代溫泉</button>
+  <button class="nav-btn" onclick="showSection(event,'kanazawa')">金澤</button>
+  <button class="nav-btn" onclick="showSection(event,'tokyo2')">東京 II</button>
+  <button class="nav-btn" onclick="showSection(event,'hakone')">箱根</button>
+  <button class="nav-btn" onclick="showSection(event,'nagoya')">名古屋</button>
+  <button class="nav-btn" onclick="showSection(event,'niseko')">新雪谷</button>
+</nav>
+
+<main class="main">
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview" class="section active">
+  <div class="dest-header">
+    <div><div class="dest-name">行程<em>總覽</em></div><div class="dest-hotel">全程路線 · 9 站 · 43 晚</div></div>
+    <div class="dest-kanji">全体</div>
+  </div>
+
+  <div class="intro-card manifesto">
+    <div class="intro-text">四十三天,聽起來很長,真正帶著兩個孩子和長輩走,才知道每一天能裝的其實有限。所以這份行程是「減」出來的:多數日子只留一個重點,其餘時間還給散步、午睡和發呆。寧可在一個地方待久一點,也不貪心地趕第二、第三個景點——旅行的記憶,往往不在去了幾處,而在某個不趕時間的午後。<br><br>整趟的節奏跟著 Sora 的午睡走。上午出門、午後睡飽、傍晚再動,是反覆出現的一條線;移動日就讓他在車上、機上把覺睡完,大人也順勢歇著。配合最小的孩子,看似綁手綁腳,實則是讓全家都不致透支的辦法。<br><br>選點上,寧靜優先於有名。京都不追最擁擠的名寺,寧可走進團客錯過的小院;紅葉與夜燈當成隨緣的相遇,沒遇上也不可惜。給孩子、給大人、給長輩的,儘量每天都有一點——這趟旅行要的是團聚與安頓,不是把名單上的地方一一打勾。</div>
+  </div>
+
+  <div class="ov-flow">
+    <span class="ov-chip">LAX</span><span class="ov-arrow">✈</span>
+    <span class="ov-chip ov-city">東京</span><span class="ov-arrow">→</span>
+    <span class="ov-chip ov-city">京都</span><span class="ov-arrow">→</span>
+    <span class="ov-chip ov-city">山代</span><span class="ov-arrow">→</span>
+    <span class="ov-chip ov-city">金澤</span><span class="ov-arrow">→</span>
+    <span class="ov-chip ov-city">東京</span><span class="ov-arrow">→</span>
+    <span class="ov-chip ov-city">箱根</span><span class="ov-arrow">→</span>
+    <span class="ov-chip ov-city">名古屋</span><span class="ov-arrow">✈</span>
+    <span class="ov-chip ov-city">新雪谷</span><span class="ov-arrow">✈</span>
+    <span class="ov-chip">LAX</span>
+  </div>
+
+  <div class="ov-section-label">住宿與停留</div>
+  <table class="ov-table">
+    <thead><tr><th>日期</th><th>晚數</th><th>地點</th><th>旅館</th><th></th></tr></thead>
+    <tbody>
+      <tr><td class="ov-date">Nov 20–23</td><td class="ov-n">3</td><td>東京</td><td>Conrad Tokyo</td><td class="ov-status ok">已訂</td></tr>
+      <tr><td class="ov-date">Nov 23–30</td><td class="ov-n">7</td><td>京都</td><td>Hilton Kyoto</td><td class="ov-status ok">已訂</td></tr>
+      <tr><td class="ov-date">Nov 30–Dec 3</td><td class="ov-n">3</td><td>山代溫泉</td><td>ゆのくに天祥（溫泉旅館）</td><td class="ov-status ok">已訂</td></tr>
+      <tr><td class="ov-date">Dec 3–6</td><td class="ov-n">3</td><td>金澤</td><td>Hyatt Centric</td><td class="ov-status ok">已訂</td></tr>
+      <tr><td class="ov-date">Dec 6–13</td><td class="ov-n">7</td><td>東京</td><td>Park Hyatt Tokyo</td><td class="ov-status ok">已訂</td></tr>
+      <tr><td class="ov-date">Dec 13–19</td><td class="ov-n">6</td><td>東京</td><td>王子大飯店 · 全景套房</td><td class="ov-status ok">已訂</td></tr>
+      <tr><td class="ov-date">Dec 19–22</td><td class="ov-n">3</td><td>箱根</td><td>Gora Kadan · Bettei Shinonome</td><td class="ov-status ok">已訂</td></tr>
+      <tr><td class="ov-date">Dec 22–25</td><td class="ov-n">3</td><td>名古屋</td><td>Conrad Nagoya（新開幕）</td><td class="ov-status ok">已訂</td></tr>
+      <tr><td class="ov-date">Dec 25–31</td><td class="ov-n">6</td><td>新雪谷</td><td>Park Hyatt Niseko Hanazono</td><td class="ov-status ok">已訂</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ov-section-label">航空與鐵路骨幹</div>
+  <table class="ov-table">
+    <thead><tr><th>日期</th><th>區間</th><th>班次</th><th></th></tr></thead>
+    <tbody>
+      <tr><td class="ov-date">Nov 19</td><td>LAX → HND</td><td>ANA NH125 · Business · 3:45PM→9:10PM+1</td><td class="ov-status ok">已訂</td></tr>
+      <tr><td class="ov-date">Nov 23</td><td>東京 → 京都</td><td>Nozomi 新幹線 ~2h15m</td><td class="ov-status todo">待訂位</td></tr>
+      <tr><td class="ov-date">Nov 30</td><td>京都 → 永平寺 → 山代</td><td>Thunderbird ~1h20m + 包車（禪寺停留）</td><td class="ov-status todo">待訂位</td></tr>
+      <tr><td class="ov-date">Dec 3</td><td>加賀溫泉 → 金澤</td><td>特急 ~25分</td><td class="ov-status todo">待訂位</td></tr>
+      <tr><td class="ov-date">Dec 6</td><td>金澤 → 東京</td><td>Kagayaki 新幹線 ~2h30m</td><td class="ov-status todo">待訂位</td></tr>
+      <tr><td class="ov-date">Dec 19</td><td>東京 → 強羅</td><td>Nozomi + 箱根登山之字形</td><td class="ov-status todo">待訂位</td></tr>
+      <tr><td class="ov-date">Dec 22</td><td>箱根 → 名古屋</td><td>Nozomi 經小田原 ~1h20m</td><td class="ov-status todo">待訂位</td></tr>
+      <tr><td class="ov-date">Dec 25</td><td>名古屋 → 新千歲</td><td>ANA ~13:15 · ~1h20m</td><td class="ov-status todo">待訂機票</td></tr>
+      <tr><td class="ov-date">Dec 31</td><td>CTS → NRT → LAX</td><td>ANA NH2154 + NH6 · Business</td><td class="ov-status ok">已訂</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ov-cards">
+    <div class="ov-card"><div class="ov-card-k">🕗</div><div class="ov-card-v">8:30–11</div><div class="ov-card-l">上午行程</div></div>
+    <div class="ov-card"><div class="ov-card-k">🍱</div><div class="ov-card-v">11–12:30</div><div class="ov-card-l">午餐時段</div></div>
+    <div class="ov-card"><div class="ov-card-k">😴</div><div class="ov-card-v">12:30–2</div><div class="ov-card-l">Sora 午睡（或 1–2:30）</div></div>
+    <div class="ov-card"><div class="ov-card-k">🌅</div><div class="ov-card-v">3–5</div><div class="ov-card-l">下午行程</div></div>
+  </div>
+
+  <div class="intro-card" style="margin-top:24px">
+    <div class="intro-title">這趟旅行為誰而走</div>
+    <div class="intro-text">每一天的安排,儘量讓每個人都有一點屬於自己的時光:<strong>Jean</strong>——悠閒的步調、可以慢慢逛的當地小店,還有趁長輩帶孩子時的幾次兩人約會,以及真正下功夫的滑雪課;<strong>Hana</strong>——一切可愛的事物,和各種親手做做看的體驗;<strong>Sora</strong>——看不完的火車與卡車;<strong>長輩</strong>——只要和一家人在一起,就夠了。</div>
+  </div>
+
+  <div class="intro-card">
+    <div class="intro-title">每日的節奏</div>
+    <div class="intro-text">多數日子是同一條溫和的線:<strong>上午 8:30–11 出門</strong>、<strong>午餐 11–12:30</strong>、<strong>Sora 午睡 12:30–2</strong>(午餐晚就順延到 1–2:30)、<strong>下午 3–5 再動</strong>。移動或難得的晚間活動才調整;銜接太趕時,便利商店飯糰或客房服務就解決一餐。</div>
+  </div>
+</section>
+
+<!-- ============ CHECKLISTS ============ -->
+<section id="checklist" class="section">
+  <div class="dest-header">
+    <div><div class="dest-name">行前<em>準備清單</em></div><div class="dest-hotel">依完成時機分組</div></div>
+    <div class="dest-kanji">準備</div>
+  </div>
+  <div class="intro-card">
+    <div class="intro-title">清單的編排方式</div>
+    <div class="intro-text">每組以<strong>注意事項</strong>開頭——那些一旦漏掉,就會打亂這趟 43 晚家庭旅行的關鍵——接著是可逐項確認的待辦。點選即可勾除;進度會存在這台裝置上。</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">已完成 0 / 0</div>
+  </div>
+
+  <div class="check-group">
+    <div class="check-group-head"><span class="check-group-title">立即預訂 — 時效性高</span><span class="check-group-when">2026 春–夏</span></div>
+    <div class="check-watchout">注意:這些會售罄、或只在固定時段開放——一旦錯過,行程的支柱會在出發前數月悄悄崩塌。</div>
+    <div class="check-item" data-id="b1"><div class="check-box">✓</div><div class="check-text">新雪谷滑雪學校（NISS）——2026–27 雪季一開放即報名（約 6 月）。Hana → Yuki 兒童團;Sora → Kids Club;<strong>Jean → 私人課（2 天）</strong>。訂閱 Hanazono 電子報 + Japan Ski Experience（¥10,000 折價券）</div></div>
+    <div class="check-item" data-id="b2"><div class="check-box">✓</div><div class="check-text">訂 名古屋 → 新千歲 航班（ANA,12/25 約 13:15）——唯一尚未訂的航班</div></div>
+    <div class="check-item" data-id="b3"><div class="check-box">✓</div><div class="check-text">預訂所有新幹線 + Thunderbird 區間,家人座位相鄰</div></div>
+    <div class="check-item" data-id="b4"><div class="check-box">✓</div><div class="check-text">確認 <span class="jp">ゆのくに天祥</span> 為 Sora（2.5 歲）安排家庭私人溫泉——大眾池年齡規定各家不同</div></div>
+    <div class="check-item" data-id="b5"><div class="check-box">✓</div><div class="check-text">京都夜楓以真如堂為主（人少好帶,第 8 天）;高台寺夜間點燈為可選。若仍想去永觀堂,務必先買指定時段票——旺季現場排隊一兩小時,帶幼兒不建議</div></div>
+    <div class="check-item" data-id="b6"><div class="check-box">✓</div><div class="check-text">提前向強羅花壇與溫泉旅館告知孩子的會席需求</div></div>
+  </div>
+
+  <div class="check-group">
+    <div class="check-group-head"><span class="check-group-title">約 60 天前</span><span class="check-group-when">2026 9–10 月</span></div>
+    <div class="check-watchout">注意:這些只在出發前固定時段才開放預約——因為無法提早訂,反而容易忘記。</div>
+    <div class="check-item" data-id="d1"><div class="check-box">✓</div><div class="check-text">東京迪士尼海洋門票（約 60 天前開賣;僅限一日券）。選平日;Fantasy Springs 加購 Premier Access</div></div>
+    <div class="check-item" data-id="d2"><div class="check-box">✓</div><div class="check-text">teamLab Borderless 指定時段（東京 II）</div></div>
+    <div class="check-item" data-id="d3"><div class="check-box">✓</div><div class="check-text">親手體驗工坊:京都和菓子、友禪染、茶道;金澤金箔;郡上食物模型;古窯九谷燒</div></div>
+    <div class="check-item" data-id="d4"><div class="check-box">✓</div><div class="check-text">妙立寺「忍者寺」導覽（須預約）</div></div>
+    <div class="check-item" data-id="d5"><div class="check-box">✓</div><div class="check-text">嵯峨野小火車——露天車廂（提前 1 個月;紅葉季會售罄）</div></div>
+    <div class="check-item" data-id="d6"><div class="check-box">✓</div><div class="check-text">新雪谷 Hanazono 雪上活動——雪上泛舟 / 雪橇 / 雪上摩托車 + 非滑雪日計畫</div></div>
+    <div class="check-item" data-id="d7"><div class="check-box">✓</div><div class="check-text">包車——金澤出發的白川鄉一日遊（12/5）,以及前往山代途中的永平寺停留（11/30,於福井站接車）</div></div>
+    <div class="check-item" data-id="d8"><div class="check-box">✓</div><div class="check-text">預訂金澤頂級冬蟹（加能蟹）晚餐;名古屋熱田蓬萊軒鰻魚飯</div></div>
+    <div class="check-item" data-id="d8b"><div class="check-box">✓</div><div class="check-text">高級料亭、螃蟹會席、鰻魚飯名店旺季須提前 3–6 個月訂——另開一張「訂位追蹤表」,記下每家的可訂日、訂位窗口與取消政策</div></div>
+  </div>
+
+  <div class="check-group">
+    <div class="check-group-head"><span class="check-group-title">後勤與金錢</span><span class="check-group-when">出發前</span></div>
+    <div class="check-watchout">注意:這些看不見的基礎設施——行李、卡片、保險——往往在最糟的時刻、缺了才會發覺。</div>
+    <div class="check-item" data-id="l1"><div class="check-box">✓</div><div class="check-text">行李宅配（Luggage Forward）:京都→金澤、東京→名古屋兩段,讓旅館/箱根行程輕裝上陣</div></div>
+    <div class="check-item" data-id="l2"><div class="check-box">✓</div><div class="check-text">含滑雪醫療 + 後送的旅遊保險（新雪谷）</div></div>
+    <div class="check-item" data-id="l3"><div class="check-box">✓</div><div class="check-text">免外幣手續費信用卡 + Suica/Wise;向銀行告知出遊日期</div></div>
+    <div class="check-item" data-id="l4"><div class="check-box">✓</div><div class="check-text">JR Pass 試算——多為點對點移動,單程票多半較划算;再確認</div></div>
+    <div class="check-item" data-id="l5"><div class="check-box">✓</div><div class="check-text">6 人份口袋 WiFi / eSIM</div></div>
+  </div>
+
+  <div class="check-group">
+    <div class="check-group-head"><span class="check-group-title">打包 — 兩種氣候</span><span class="check-group-when">行李箱</span></div>
+    <div class="check-watchout">注意:別只為「一個日本」打包,這趟其實是兩個——京都的溫和秋天與新雪谷的深冬粉雪是兩個世界。</div>
+    <div class="check-item" data-id="p1"><div class="check-box">✓</div><div class="check-text">Sora 的 Babyzen YOYO 輕便推車——每個城市日都以它為前提</div></div>
+    <div class="check-item" data-id="p2"><div class="check-box">✓</div><div class="check-text">全員易穿脫的鞋（寺廟、旅館、榻榻米）</div></div>
+    <div class="check-item" data-id="p3"><div class="check-box">✓</div><div class="check-text">新雪谷:幼兒滑雪保暖層、雪鏡、連指手套——預租 Sora 的裝備、Hana 的排汗底層</div></div>
+    <div class="check-item" data-id="p4"><div class="check-box">✓</div><div class="check-text">京都的秋季洋蔥式穿搭（點燈夜晚偏冷）——Sora 的嬰兒車(久走偶爾要)</div></div>
+    <div class="check-item" data-id="p5"><div class="check-box">✓</div><div class="check-text">會在東京買的東西就少帶（第 2 天有補貨採買——銀座/東京車站）</div></div>
+  </div>
+
+  <div class="check-group">
+    <div class="check-group-head"><span class="check-group-title">季節 — 若楓葉還在</span><span class="check-group-when">11/23–12/2</span></div>
+    <div class="check-watchout">注意:別讓追紅葉主導整趟旅程。11/23 抵達時已是季末——有些still有色、有些已禿枝。把楓葉與燈火當成偶遇的彩蛋,讓日子保持從容。</div>
+    <div class="check-item" data-id="s1"><div class="check-box">✓</div><div class="check-text">出發前一週瞄一下紅葉預報——只為挑哪天最美,而非塞滿行程</div></div>
+    <div class="check-item" data-id="s2"><div class="check-box">✓</div><div class="check-text">第 8 天的真如堂夜楓是唯一安排的一場點燈,人少、不必久候;其餘夜間點燈都看體力決定,可去可不去</div></div>
+    <div class="check-item" data-id="s3"><div class="check-box">✓</div><div class="check-text">京都每天備一個室內備案（鐵道博物館、工藝工坊、商店街）以防寒流或下雨</div></div>
+  </div>
+</section>
+
+<!-- ============ TOKYO I ============ -->
+<section id="tokyo1" class="section">
+  <div class="dest-header">
+    <div><div class="dest-name">東京 <em>I</em></div><div class="dest-hotel">Conrad Tokyo · 3 晚</div></div>
+    <div class="dest-kanji">東京</div><div class="dest-dates"><span class="dest-nights">3</span>Nov 20–23</div>
+  </div>
+  <div class="intro-card"><div class="intro-title">開場的幾天 — 溫和、顧及時差</div>
+    <div class="intro-text">頭幾天讓大家在身體適應時差的同時慢慢進入狀態。第 2 天把東京的晚楓配上輕鬆的<strong>補貨採買</strong>,補齊沒從家裡帶到的東西。全程清爽的食物——烏龍麵、壽司、天婦羅——並早點休息,把作息調順。</div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第1天</div><div class="day-date">11/20 五 — 抵達</div><div class="day-note">21:10 抵達羽田</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">晚上才到羽田,進飯店泡澡睡覺,別排任何行程。</div>
+      <div class="time-block"><div class="time-label">21:10</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">抵達羽田 → Conrad Tokyo</div><div class="time-desc">專車穿過夜裡的東京,大約半小時到汐留。窗外的霓虹一盞盞退到身後,孩子在安全座椅上已經點頭。回房放好行李、輪流泡個澡,把燈調暗。旅行還沒真正開始,今晚只要好好睡——身體還在太平洋的另一端,給它一點時間追上來。</div><span class="time-tag tag-transport">交通</span></div></div>
+      <div class="time-block"><div class="time-label">22:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">深夜客房服務烏龍麵</div><div class="time-desc">深夜的第一餐,一碗熱烏龍麵就夠了。湯是淡淡的柴魚香,麵滑順,連睡眼惺忪的 Sora 都肯吃兩口。剛落地的胃還沒醒,不必講究,暖暖的就好。</div><div class="food-note">🍜 Conrad 客房服務 · 烏龍麵</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第2天</div><div class="day-date">11/21 六 — 楓葉 + 購物</div><div class="day-note">緩解時差日</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">濱離宮看晚楓 + 築地吃午餐,下午補貨,時差日盡量輕鬆。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-koyo"></div><div class="time-content"><div class="time-title">濱離宮恩賜庭園</div><div class="time-desc">就在 Conrad 樓下,推開門就是。時差第一天,這樣的開場最剛好。濱離宮是江戶時代的大名庭園,池水接著東京灣,會隨海潮悄悄漲落;晚楓還沒落盡,紅黃疊在松綠之間。大人走到水上的中島茶屋,一碗抹茶配一塊和菓子,看孩子在草坪上跑開又跑回。都市的高樓在園子外圍成一圈,圍出一塊安靜——這是東京溫柔的那一面。</div><span class="time-tag tag-koyo">紅葉</span></div></div>
+      <div class="time-block"><div class="time-label">11:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 築地場外市場</div><div class="time-desc">搭車十分鐘到築地。場外市場的窄巷裡,煎蛋的香、烤干貝的煙、此起彼落的吆喝,把人一下子拉進東京的胃。這裡適合站著吃、走著看,不必正襟危坐:孩子舉著一串玉子燒,大人就著攤口嚐一口海膽、一片鮪魚腹。帶孩子旅行,有時最開心的不是大餐,而是這樣一路走一路嚐。</div><div class="food-note">🍣 <strong>築地攤販</strong>（Tabelog ~3.6）· 壽司 · 烤干貝 · 玉子燒</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡 · 大人休息</div><div class="time-desc">時差總在第二天最沉。回 Conrad,拉上窗簾,讓大人小孩都躺平。這一覺睡得踏實,後面的日子才走得動——別排任何行程,休息也是旅行的一部分。</div><div class="nap-note">😴 午睡 12:30–2:00——抵達日不可省。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">輕鬆補貨採買</div><div class="time-desc">午後留給最輕鬆的事:在室內、暖暖的,把家裡沒帶齊的東西補一補。東京車站地下的一番街,Character Street 一整排扭蛋與角色小店,Hana 能逛很久;旁邊的 Muji、Uniqlo,還有 Akachan Honpo 補些幼兒用品。這種可以慢慢翻、隨手挑的小店,比起百貨公司更合 Jean 的意。地面平好推車,孩子累了隨時就走。</div><span class="time-tag tag-adult">補貨採買</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 銀座天婦羅吧台</div><div class="time-desc">坐在吧台前,看師傅把一塊塊食材沒入油鍋,撈起時恰好金黃酥透,熱氣帶著油香撲上來。孩子的眼睛跟著師傅的手轉,比看電視還專心。天婦羅清爽不膩,吃完正好早早回房——東京的第二晚,還是以睡為先。</div><div class="food-note">🍤 <strong>天一 / 天房 銀座</strong>（Tabelog ~3.8,須訂位）· 孩子吃天丼</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第3天</div><div class="day-date">11/22 日 — 淺草 + 夜楓</div><div class="day-note">六義園點燈</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">早上逛淺草,午後睡飽;晚上六義園夜楓看體力決定,不勉強。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">淺草 — 淺草寺與仲見世</div><div class="time-desc">趁早來,雷門下的人潮還沒湧成河。仲見世通的店家正一扇扇拉開鐵門,蒸籠冒著白煙。大人慢慢看淺草寺、鑽進巷子裡的老工藝鋪;孩子捧著剛出爐的人形燒和菠蘿麵包,再到觀音前搖一支御神籤——抽到吉就笑,抽到凶就綁在架上,留在這裡。</div><span class="time-tag tag-both">全家同樂</span></div></div>
+      <div class="time-block"><div class="time-label">11:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 淺草蕎麥麵</div><div class="time-desc">仲見世附近一家老字號蕎麥麵店,木門木桌,當地人吃了好幾代。一碗冷蕎麥沾著醬汁,或熱湯麵配迷你天丼,簡單,卻是淺草的老味道。</div><div class="food-note">🍜 <strong>尾張屋</strong> 或 <strong>染太郎</strong>（Tabelog ~3.5）· 蕎麥麵 · 迷你天丼</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡 · Hana 飯店泳池</div><div class="time-desc">搭車回 Conrad。身體還沒完全跟上東京的時間,這個午睡別省;睡飽了,傍晚才有力氣。</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">16:30</div><div class="time-bar bar-illum"></div><div class="time-content"><div class="time-title">可選:六義園夜楓</div><div class="time-desc">六義園是東京賞夜楓最美的一處。入夜後燈光打上楓樹,紅葉連同燈影一起落進池面,水上水下兩重秋色。體力夠就去走一圈,慢慢看;若大家累了,提早吃飯、回房休息也完全沒關係——這趟旅行,楓葉與燈火都是隨緣的彩蛋,不是非完成不可的功課。出發前記得查當年的點燈日期。</div><span class="time-tag tag-illum">夜間點燈（可選）</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">Conrad 最後一晚 — 壽司</div><div class="time-desc">東京的最後一晚,找間輕鬆的壽司店,或乾脆就在 Conrad 的「風花」。看不看點燈都好,一盤握壽司、孩子一份熟食套餐,為這三天溫和的開場畫個句點。明天,就要往京都去了。</div><div class="food-note">🍣 <strong>Conrad 風花</strong> 或鄰近壽司店 · 孩子吃熟食握壽司套餐</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第4天</div><div class="day-date">11/23 一 — 前往京都</div><div class="day-note">新幹線 + 錦市場</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">中午搭新幹線去京都,Sora 在車上睡;到了先逛錦市場。</div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">Nozomi 新幹線 東京 → 京都</div><div class="time-desc">特地挑中午的班次,讓 Sora 一上車就能把午睡睡完。車程約兩小時一刻,坐對號座最安穩。在東京車站挑一個鐵路便當帶上車,是旅行的小小儀式——孩子總愛打開便當盒那一刻的期待。發車約四十五分鐘後,富士山會無聲地出現在右手邊(D、E 座),白頭映著冬陽,車廂裡的人多半會「啊」地輕呼一聲。</div><span class="time-tag tag-transport">新幹線</span><span class="time-tag tag-rest">車上午睡</span><div class="nap-note">😴 Sora 在 Nozomi 上午睡（約 12:30–2）。無需提早入住——火車就解決了午睡。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">Hilton Kyoto 寄放行李 · 錦市場</div><div class="time-desc">約莫下午兩點三刻到京都。行李先寄在 Hilton 門房,不必等房間,直接走進錦市場——這條窄窄長長的拱廊,京都人喚它「京都的廚房」,賣了四百年的醬菜、湯葉、玉子燒。第一個下午不必趕,孩子嚐一口豆乳甜甜圈,大人看看漬物與刀具老鋪。京都的味道,就從這條巷子慢慢滲進來。</div><span class="time-tag tag-both">全家同樂</span><div class="food-note">🍢 <strong>錦市場</strong> 攤販 · 玉子燒 · 豆乳甜甜圈 · 串物</div></div></div>
+    </div></div>
+</section>
+
+<!-- ============ KYOTO ============ -->
+<section id="kyoto" class="section">
+  <div class="dest-header"><div><div class="dest-name">京都</div><div class="dest-hotel">Hilton Kyoto · 7 晚</div></div><div class="dest-kanji">京都</div><div class="dest-dates"><span class="dest-nights">7</span>11/23–30 · 紅葉盛期</div></div>
+  <div class="intro-card"><div class="intro-title">文化的核心</div><div class="intro-text">七個從容的夜晚,偏好<strong>清幽、靜謐、可從容漫步</strong>的地方:高台寺勝過人擠人的清水寺、大河內山莊勝過竹林人潮、大原的寺院讓人真正喘口氣。知名景點則列為<em>可選</em>。最後的楓葉與一兩場夜間點燈<strong>隨緣相遇</strong>——若楓色已謝或全家累了,放下也不可惜。每天一個重點、給孩子的手作、悠閒的用餐。阿公阿媽於 11/29 加入,一路同行到 12/18(東京)。</div></div>
+    <div class="zen-line">一期一会 — meet each day as it is, not as a list to complete.</div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第5天</div><div class="day-date">11/24 二 — 東山 + 和菓子</div><div class="day-note">高台寺靜謐 + 夜間點燈</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">高台寺看楓,下午做和菓子;晚上高台寺點燈可去可不去。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-koyo"></div><div class="time-content"><div class="time-title">高台寺 · 寧寧之道</div><div class="time-desc">高台寺建在東山的坡上,是豐臣秀吉的夫人寧寧為亡夫祈福所建。最有名的,是那一池靜水——晴天時,楓與堂宇都倒映在水面,真假難分。滿園的苔色和紅葉,空間開闊,可以慢慢走,比起人聲鼎沸的清水寺,這裡留得住一份清淨。寺下方就是寧寧之道,石板小徑,據說當年她常走;順著走一段,很舒服。旁邊的二年坂、三年坂熱鬧些,想逛再拐進去就好。</div><span class="time-tag tag-koyo">紅葉</span><span class="time-tag tag-adult">靜謐 · 漫步</span></div></div>
+      <div class="time-block"><div class="time-label">11:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 湯豆腐</div><div class="time-desc">一鍋熱騰騰的湯豆腐,是東山一帶的老招牌。清水裡煮著嫩豆腐,蘸一點醬油與蔥薑,看似平淡,卻是京都人款待的本味——繁華落盡,留下的是這樣的清淡。</div><div class="food-note">🍲 <strong>奧丹 高台寺</strong>（Tabelog ~3.6）· 湯豆腐 · 飯後抹茶霜淇淋</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡（Hilton）</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">親手體驗:和菓子</div><div class="time-desc">京都的四季,都收在一塊和菓子裡。今天捏的是應季的「練切」——把豆沙染成楓紅、菊白,用竹篦一瓣一瓣壓出花的形狀。Hana 專心捏她自己的,Sora 在一旁把豆沙揉得不成樣子也笑得開心,大人配一碗抹茶。做好的,不必收藏,就著茶各自吃掉——美的東西本就是一期一會。</div><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-book">需預約</span></div></div>
+      <div class="time-block"><div class="time-label">17:30</div><div class="time-bar bar-illum"></div><div class="time-content"><div class="time-title">可選:高台寺夜間點燈</div><div class="time-desc">天黑後,高台寺會點燈。燈光打在枯山水的白砂與池邊楓葉上,影子拉長,和永觀堂的華麗是兩種味道——這裡更靜、更冷,像一幅水墨。有興致就去坐坐;若這天已經走得夠多,提早吃晚餐、回房休息反而更好。出發前記得查當年的點燈日期。</div><span class="time-tag tag-illum">夜間點燈（可選）</span></div></div>
+      <div class="time-block"><div class="time-label">19:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 京番菜</div><div class="food-note">🥢 祇園京番菜(おばんざい)· 燉煮時蔬 · 烤魚</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第6天</div><div class="day-date">11/25 三 — 嵐山的靜謐一面</div><div class="day-note">大河內山莊 + 嵯峨野小火車</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">嵐山趁早走竹林,坐嵯峨野小火車;下午留白休息。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-koyo"></div><div class="time-content"><div class="time-title">大河內山莊 · 晨間竹林</div><div class="time-desc">嵐山的竹林,只有清晨屬於旅人。一開門就進去,這時幾乎沒人,陽光斜穿竹梢,風一過,整片竹海沙沙作響——這聲音,日本人選它做「百選之音」。接著轉進大河內山莊,默片名伶大河內傳次郎花三十年親手經營的山居庭園,多數遊客略過,卻是嵐山最好的祕密;走累了,門票附的那碗茶和和菓子正好歇腳。(竹林旁還有天龍寺,曹源池借景嵐山群峰、楓紅更盛但人更多;兩處都是賞楓,趁早上挑一個就好——想清靜選大河內,想看名園選天龍寺。)Sora 快三歲了,緩坡自己走得很起勁,真的累了再抱。</div><span class="time-tag tag-koyo">紅葉</span><span class="time-tag tag-adult">靜謐 · 漫步</span></div></div>
+      <div class="time-block"><div class="time-label">10:30</div><div class="time-bar bar-koyo"></div><div class="time-content"><div class="time-title">嵯峨野小火車</div><div class="time-desc">一列復古的小火車,沿著保津川的峽谷慢慢開,約二十五分鐘。兩岸是層層楓紅,腳下是碧綠溪水,火車哐噹哐噹地走,風從沒有玻璃的車窗灌進來,涼而清新。露天車廂要先訂,紅葉季很快賣光。Sora 一看到火車就坐不住,Hana 趴在窗邊數對岸的紅葉——這一段,也是大人快門按得最勤的地方。</div><span class="time-tag tag-koyo">紅葉</span><span class="time-tag tag-blog">部落格推薦</span><span class="time-tag tag-book">需預約</span></div></div>
+      <div class="time-block"><div class="time-label">11:45</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 渡月橋畔蕎麥</div><div class="time-desc">坐完小火車回來,在渡月橋邊靠水的店吃一碗蕎麥。窗外是橋、是山、是緩緩流過的大堰川,熱湯下肚,旅途的涼意也散了。</div><div class="food-note">🍜 <strong>嵐山よしむら</strong>（Tabelog ~3.5,望渡月橋）· 鯡魚/天婦羅蕎麥</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">返回 · Sora 午睡</div><div class="time-desc">小火車加午餐,大概一點才結束,午睡就順延到 1–2:30。下午刻意留白——嵐山的上午已經很豐盛,剩下的時間,還給孩子和一杯茶。</div><div class="nap-note">😴 午睡 1:00–2:30。</div></div></div>
+      <div class="time-block"><div class="time-label">15:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">回旅館,悠閒的下午</div><div class="time-desc">嵐山的上午已經很豐盛了,午睡後就不再繞回去。回到飯店附近,讓孩子在房裡放放電、大人喝杯茶——京都住七晚,本就該留一個什麼都不做的下午。</div><span class="time-tag tag-adult">可選</span></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第7天</div><div class="day-date">11/26 四 — 大原祕境山谷</div><div class="day-note">三千院 + 寶泉院</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">整天在大原山裡,清靜看楓;回程做友禪染。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-koyo"></div><div class="time-content"><div class="time-title">大原 — 三千院</div><div class="time-desc">車往北開約四十分鐘,市區的喧嘩慢慢被山色收走。大原是那種一下車就讓人放低聲音的地方。三千院的青苔上,藏著一尊尊只有巴掌大的石地藏,有的歪著頭、有的像在笑,Hana 會蹲下來一個一個找。楓葉紅得安靜,腹地很大,不必趕路。多年以後想起京都,留在心上的也許不是金閣寺,而是這個上午。</div><span class="time-tag tag-koyo">紅葉</span><span class="time-tag tag-adult">靜謐 · 漫步</span><span class="time-tag tag-kid">尋找地藏</span></div></div>
+      <div class="time-block"><div class="time-label">10:30</div><div class="time-bar bar-koyo"></div><div class="time-content"><div class="time-title">寶泉院</div><div class="time-desc">從三千院走幾分鐘就到。脫了鞋坐上榻榻米,寺方端來一碗抹茶、一塊小點。眼前的庭園被門框和樑柱框住,像一幅會動的畫,日本人叫它「額緣庭園」。風吹過,楓葉落在苔上,沒有人說話。坐著坐著,時間好像也慢了下來。</div><span class="time-tag tag-koyo">紅葉</span><span class="time-tag tag-adult">靜謐</span></div></div>
+      <div class="time-block"><div class="time-label">11:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 大原蕎麥 / 釜飯</div><div class="time-desc">村子裡一家樸實的鄉間蕎麥麵或釜飯小店。</div><div class="food-note">🍜 <strong>大原 芹生茶屋</strong>· 釜飯 · 在地醬菜</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">驅車返回 · Sora 午睡</div><div class="time-desc">回程車上 Sora 就睡著了,大約 1–2:30。</div><div class="nap-note">😴 午睡 1:00–2:30——從大原回程在車上睡,抵達後移至嬰兒床。</div></div></div>
+      <div class="time-block"><div class="time-label">15:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">親手體驗:友禪染</div><div class="time-desc">回到市區,在友禪文化會館染一條絲帕或一個布袋。和前面的和菓子剛好一個是布、一個是吃的,兩種不同的手作。染好可以帶回家當紀念。</div><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-book">需預約</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 咖哩飯 / 豬排</div><div class="food-note">🍛 <strong>かつくら</strong>（Tabelog ~3.5）· 炸豬排 · 孩子的豬排咖哩</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第8天</div><div class="day-date">11/27 五 — 哲學之道 + 夜楓</div><div class="day-note">鐵道博物館 · 真如堂夜楓</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">上午哲學之道散步,下午陪 Sora 逛鐵道博物館,入夜到真如堂看一場從容的夜楓。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-koyo"></div><div class="time-content"><div class="time-title">哲學之道 · 法然院</div><div class="time-desc">哲學家西田幾多郎當年每天沿著這條水道散步、沉思,小路因此得名。一條傍著疏水的石徑,好推嬰兒車,此時兩岸楓葉正盛,落葉浮在水面慢慢漂。轉進法然院:青苔覆著茅葺山門,白砂壇上每天換新的圖紋,團客大多錯過,清靜得能聽見自己的腳步。南禪寺的紅磚水道橋就在不遠,Hana 可以在拱洞間鑽進鑽出——百年前的磚,成了孩子的迷宮。</div><span class="time-tag tag-koyo">紅葉</span><span class="time-tag tag-adult">靜謐 · 漫步</span></div></div>
+      <div class="time-block"><div class="time-label">11:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 蛋包飯</div><div class="time-desc">一層軟嫩的蛋鋪在飯上,劃開來蛋汁緩緩流下,兩個孩子都愛。大人點一份紅酒燴牛肉飯——京都的洋食店,把西洋菜做出了和風的溫柔。</div><div class="food-note">🍳 岡崎<strong>洋食店</strong>（Tabelog ~3.5）· 蛋包飯 · 燴飯</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="time-desc">今晚出門看夜楓、回得晚,午睡稍微延到 2:30,讓他睡飽。</div><div class="nap-note">😴 午睡 12:30–2:30(今晚有夜間拜觀,延長)。</div></div></div>
+      <div class="time-block"><div class="time-label">15:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">京都鐵道博物館</div><div class="time-desc">看了一整個上午的楓,下午換成 Sora 的天地。蒸汽火車一字排開,巨大的鐵道模型整點跑給你看,還能坐進駕駛座當一回車長——他大概會捨不得走。離飯店近、全在室內,夜楓前的好去處;遇雨也是現成的備案。Hana 在動手的展件前也待得住。一趟以楓葉為主的京都裡,留一個下午全是為他,剛剛好。</div><span class="time-tag tag-kid">Sora：火車！</span><span class="time-tag tag-hands">親手體驗</span></div></div>
+      <div class="time-block"><div class="time-label">17:30</div><div class="time-bar bar-illum"></div><div class="time-content"><div class="time-title">真如堂 夜間</div><div class="time-desc">夜色剛落,到真如堂看今天唯一的一場夜楓。三重塔下一整片楓紅,燈一盞盞亮起,卻沒有永觀堂那樣的人潮。推著 Sora 慢慢走,不必排隊久候——夜楓不必貪多,一場看進心裡的,就夠了。有時清靜,才看得見楓葉真正的紅。</div><span class="time-tag tag-illum">夜間點燈</span></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第9天</div><div class="day-date">11/28 六 — 金戒光明寺 + 茶道</div><div class="day-note">清幽楓景 · 祇園茶道</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">金戒光明寺看楓(比東福寺好帶),下午祇園體驗茶道。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-koyo"></div><div class="time-content"><div class="time-title">金戒光明寺</div><div class="time-desc">和東福寺一樣是滿山楓紅,遊客卻少得多。法然上人在此開宗,境內開闊;登上高處的山門,京都的屋瓦在腳下鋪展開來,石階兩旁紅葉層層疊疊。幕末動盪時,會津藩曾駐紮在這座寺裡,守著京都的治安——說給 Hana 聽,武士不只是故事書裡的人。慢慢走,不用趕;少了人潮,反而更像京都本來的樣子。</div><span class="time-tag tag-koyo">紅葉</span><span class="time-tag tag-adult">靜謐 · 漫步</span></div></div>
+      <div class="time-block"><div class="time-label">11:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 天婦羅 / 蕎麥定食</div><div class="food-note">🍤 岡崎定食（Tabelog ~3.5）· 天婦羅 · 蕎麥麵</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">親手體驗:祇園茶道</div><div class="time-desc">一席適合孩子的茶道。Hana 自己執筅,把抹茶刷出細密的泡沫,學那一鞠躬、那一轉碗——茶道學的不是技藝,而是待人接物的心意,是京都三項手作裡最後、也最不一樣的一項。茶畢,到祇園的後巷走走;白川沿岸的柳與石橋,比花見小路安靜,夕照落在水上,偶爾有藝伎踩著木屐匆匆走過,是京都最後一個傍晚該有的樣子。</div><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-book">需預約</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 祇園蕎麥</div><div class="food-note">🍜 <strong>志な乃</strong>（Tabelog ~3.6）· 滑順親子丼 · 蕎麥麵</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第10天</div><div class="day-date">11/29 日 — 輕鬆日 + 阿公阿媽會合</div><div class="day-note">自由安排 · 歡迎晚宴</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">上午照 Jean 的方式逛當地小店;下午阿公阿媽抵達,晚上歡迎晚宴。</div>
+      <div class="time-block"><div class="time-label">09:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">購物 · 慢上午 — Jean &amp; Hana</div><div class="time-desc">一個不必趕的上午,Jean 最喜歡這樣的時光。<strong>京都車站地下的 Porta、寺町與新京極的拱廊商店街</strong>——她愛的從來不是大百貨,而是這些藏在街角的小店與雜貨鋪,一家家慢慢翻。Hana 面對滿架的可愛文具、角色小物挑花了眼;Sora 坐在推車裡跟著晃也樂得很;Duke 大可溜去街角喝杯咖啡,等她們盡興。旅行不必每分鐘都在看名勝,這樣的上午,也是京都。</div><span class="time-tag tag-both">購物 · 樂趣</span><span class="time-tag tag-adult">Jean &amp; Hana</span></div></div>
+      <div class="time-block"><div class="time-label">11:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 飯店附近,從簡</div><div class="time-desc">中午吃清淡些——鯡魚蕎麥或一碗烏龍麵就好,晚上有為長輩準備的歡迎大餐,胃口留著。</div><div class="food-note">🍜 鯡魚蕎麥或烏龍麵 · 從簡</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡 · 準備迎長輩</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">16:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">阿公阿媽抵達 Hilton Kyoto 🎉</div><div class="time-desc">阿公阿媽風塵僕僕地到了。孩子們搶著獻寶,把這幾天捏的和菓子、染的絲帕一一攤開來說。從今天起,這趟旅行多了兩雙慈愛的眼睛——三代同行的日子,自此開始。</div><span class="time-tag tag-both">家族團聚</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">歡迎晚宴 — 會席</div><div class="time-desc">一席時令會席,為阿公阿媽接風。一道一道上,各有當令的心思——偶爾這樣奢侈一回,是團聚才有的理由。孩子的份事先備好,大人就安心慢慢吃。</div><div class="food-note">🍱 <strong>祇園 花霞</strong> 或由 Hilton 安排的料亭（Tabelog 3.6+）· 時令多道</div></div></div>
+    </div></div>
+</section>
+
+<!-- ============ YAMASHIRO ============ -->
+<section id="yamashiro" class="section">
+  <div class="dest-header"><div><div class="dest-name">山代溫泉</div><div class="dest-hotel">ゆのくに天祥 · 3 晚 · 訂位 0NMN9G1E</div></div><div class="dest-kanji">山代温泉</div><div class="dest-dates"><span class="dest-nights">3</span>11/30–12/3</div></div>
+  <div class="intro-card"><div class="intro-title">溫泉旅館的歇腳,途經永平寺</div><div class="intro-text">北上的旅程在<strong>永平寺</strong>稍作停留——這座曹洞宗大本山就在京都北上的路線上,是順路且適合沉澱的一站,而非繞道,也恰好是進入旅程靜謐中段的門檻。接著是三個悠緩的溫泉夜——刻意安排的旅途中場喘息。手作重點是<strong>於古窯遺址繪製九谷燒</strong>,餐食為房內會席,是全程最傳統的一餐。</div>
+    <div class="zen-line">養生 — 讓步調滋養,而非耗損。</div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第11天</div><div class="day-date">11/30 一 — 京都 → 永平寺 → 山代</div><div class="day-note">沿途禪寺</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">搭車北上,中途停永平寺禪寺,傍晚入住山代溫泉旅館。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">Thunderbird 京都 → 福井</div><div class="time-desc">車程約一小時二十分。大件行李前一天已用宅配送往金澤,身上只剩過夜的小包,一身輕——這是日本旅行的智慧,讓人空著手去看風景。福井站有專車等著。</div><span class="time-tag tag-transport">交通</span></div></div>
+      <div class="time-block"><div class="time-label">10:30</div><div class="time-bar bar-adult"></div><div class="time-content"><div class="time-title">永平寺</div><div class="time-desc">北上途中,先在永平寺停一停。這是道元禪師於一二四四年開創的曹洞宗大本山,七百多年來香火未斷。七十餘棟堂宇以木造迴廊相連,順著杉木參天的山坡層層而上;雲杉的氣味、線香的煙、僧人掃地與誦經的細響,把人的腳步和話聲都自然放輕。福井站開車約三十分。以這樣一處靜地,為接下來的溫泉時光起頭,再合適不過——連孩子都會在這裡安靜下來。</div><span class="time-tag tag-adult">禪 · 靜謐</span></div></div>
+      <div class="time-block"><div class="time-label">12:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 永平寺蕎麥</div><div class="time-desc">越前的蘿蔔泥蕎麥,冷蕎麥上鋪著辛香的白蘿蔔泥,再配一塊滑嫩的胡麻豆腐,就在寺前町的小店吃。素淨的一餐,接在禪寺之後,剛剛好。</div><div class="food-note">🍜 越前蘿蔔泥蕎麥 · 胡麻豆腐</div></div></div>
+      <div class="time-block"><div class="time-label">13:15</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">驅車往旅館 · Sora 午睡</div><div class="time-desc">專車繼續開往山代,約五十分鐘。車一上路,Sora 就在安全座椅上睡著了——窗外從杉林換成田野,大人也樂得在車裡靜靜看風景。</div><div class="nap-note">😴 前往旅館途中在車上午睡（~1:15–2:45）。</div></div></div>
+      <div class="time-block"><div class="time-label">15:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">入住 ゆのくに天祥 · 浴衣 · 第一回溫泉</div><div class="time-desc">入住後,先確認為 Sora 安排好的家庭私人湯(幼兒泡大眾池各家規定不同,事先講好最安心)。Hana 第一次換上旅館的浴衣,在榻榻米上轉圈;長輩等不及,已經先泡進露天風呂,任溫泉的熱氣把一路的疲憊化開。</div><span class="time-tag tag-rest">溫泉</span></div></div>
+      <div class="time-block"><div class="time-label">18:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">房內會席晚餐</div><div class="time-desc">會席在房內的榻榻米上一道一道地上。十二月,正是北陸松葉蟹最肥美的時節,蟹腳鮮甜,配著加賀野菜,是這趟最傳統的一餐。孩子的會席事先備妥,一家人圍著矮桌,窗外是溫泉鄉的夜——這樣的晚上,是會記得很久的。</div><div class="food-note">🦀 房內會席 · 松葉蟹 · 加賀野菜</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第12天</div><div class="day-date">12/1 二 — 陶藝 + 溪谷</div><div class="day-note">古窯九谷燒</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">上午畫九谷燒,下午鶴仙溪散步;泡湯吃蟹。</div>
+      <div class="time-block"><div class="time-label">06:30</div><div class="time-bar bar-adult"></div><div class="time-content"><div class="time-title">清晨溫泉(大人輪流)</div><div class="time-desc">天還沒全亮,湯屋最是寧靜。霧氣浮在水面,窗外的庭園一點一點透出顏色。Duke 和 Jean 跟長輩輪流顧孩子,各自都能在這個沒人打擾的時刻,獨自泡上一回——旅途走到中段,身體也該歇歇了。</div><span class="time-tag tag-adult">大人享受</span></div></div>
+      <div class="time-block"><div class="time-label">09:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">親手體驗:古窯繪九谷燒</div><div class="time-desc">九谷燒的窯火,從江戶初年就在這片山裡燃著。今天就在古九谷窯跡的展示館動筆——腳下正是全日本最古老的九谷登窯遺址,比一般工作室多了一層時間的重量。Hana 細細描她的花,Sora 拿著筆隨意塗也無妨,長輩各畫一只留作紀念。畫好的器皿,要先進窯燒過,日後才寄到家——等於把這個上午,也一起燒進了釉色裡,過些時候再收到一次。</div><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-blog">部落格推薦</span></div></div>
+      <div class="time-block"><div class="time-label">11:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 加賀定食</div><div class="food-note">🍜 在地蕎麥 / 烤魚定食</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡 · 爸媽泡湯</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">鶴仙溪散步</div><div class="time-desc">車到隔壁的山中溫泉,沿著鶴仙溪走一小段。溪水在腳下淙淙,兩座橋——朱紅的蟋蟀橋、線條摩登的綾取橋——一古一今跨在水上。這裡的紅葉,大概是這趟旅程最後的一抹秋色了;再往北,就是雪的季節。主步道平緩可推車,Sora 自己走階梯也沒問題。走得不遠,卻像替這個秋天,好好道了別。</div><span class="time-tag tag-koyo">紅葉</span></div></div>
+      <div class="time-block"><div class="time-label">18:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">房內會席晚餐</div><div class="food-note">🦀 房內會席 · 螃蟹 · 加賀在地魚鮮</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第13天</div><div class="day-date">12/2 三 — 悠閒一日</div><div class="day-note">溫泉街 + 悠閒</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">完全的休息日——泡湯、逛溫泉街,不排行程。</div>
+      <div class="time-block"><div class="time-label">09:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">溫泉街散步</div><div class="time-desc">溫泉街繞著一方湯池展開。復原的古總湯是棟漂亮的木造錢湯,牆上嵌著九谷燒的磁磚;幾家工藝小店、一處露天足湯,走累了就坐下泡泡腳。今天刻意什麼都不排——四十三天的旅程,需要這樣一塊完全的留白。把鞋脫了,把行程表收起來,只是待著。</div><span class="time-tag tag-both">全家同樂</span></div></div>
+      <div class="time-block"><div class="time-label">11:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 加賀烏龍麵 / 定食</div><div class="food-note">🍜 在地烏龍麵 · 錢湯附近的烤魚定食</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡 · 大家泡湯</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">自由活動 — 旅館遊戲區</div><div class="time-desc">旅館的遊戲間,有桌球、有老式的電玩機台。Hana 拉著長輩一起打,笑聲此起彼落;Sora 在一旁搖搖晃晃地湊熱鬧。這樣什麼都不為的午後,往往是孩子日後記得最牢的。晚餐前,再泡一回湯。</div><span class="time-tag tag-kid">孩子最愛</span></div></div>
+      <div class="time-block"><div class="time-label">18:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">旅館最後一晚會席 — 蟹宴</div><div class="food-note">🦀 螃蟹會席 — 正逢盛產</div></div></div>
+    </div></div>
+</section>
+
+<!-- ============ KANAZAWA ============ -->
+<section id="kanazawa" class="section">
+  <div class="dest-header"><div><div class="dest-name">金澤</div><div class="dest-hotel">Hyatt Centric · 3 晚（與長輩同行）</div></div><div class="dest-kanji">金沢</div><div class="dest-dates"><span class="dest-nights">3</span>12/3–6</div></div>
+  <div class="intro-card"><div class="intro-title">武士、庭園與雪村</div><div class="intro-text">緊湊而豐富,也是前往<strong>白川鄉</strong>的最佳起點——這座世界遺產雪村開車僅一個多小時,遠比行程中其他地方都近,因此成了輕鬆的一日遊。大人:日本三名園之一、武士與藝伎街區、金箔體驗。孩子:忍者寺的機關暗道與美術館的神奇泳池。美食以近江町的螃蟹為高潮,正值本週盛產季。步調輕鬆,每天都有完整午睡。</div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第14天</div><div class="day-date">12/3 四 — 抵達 + 兼六園</div><div class="day-note">庭園 + 神奇泳池</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">悠閒退房去金澤,近江町市場吃海鮮,下午兼六園看雪吊。</div>
+      <div class="time-block"><div class="time-label">10:30</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">悠閒退房 · 加賀溫泉 → 金澤</div><div class="time-desc">不必趕。先把旅館最後一頓早餐慢慢吃完,再泡一次湯,才搭那班約二十五分鐘的特急。Hyatt Centric 就在金澤車站旁,行李先寄門房,不必苦等房間——這趟我們學會了,入住時間從不拿來賭,寧可把它交給市場和庭園。短短的車程,Sora 又補了一覺。</div><span class="time-tag tag-transport">交通</span></div></div>
+      <div class="time-block"><div class="time-label">11:45</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 近江町市場</div><div class="time-desc">放下行李就直奔近江町。這是金澤人的廚房,三百年的市場,此刻正是松葉蟹與寒鰤最肥的時節。大人來一碗鋪得滿滿的海鮮丼,Hana 趴在水槽前挑一隻活蟹,Sora 看到每一條魚都要伸手指——孩子的快樂,有時就這麼簡單。</div><div class="food-note">🦀 <strong>いきいき亭</strong> / <strong>もりもり寿し</strong>（Tabelog ~3.6）· 海鮮丼 · 壽司</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡 — 推車或已備妥的房間</div><div class="time-desc">房間備好了就讓他在房裡睡;還沒好,就推著嬰兒車,讓他在兼六園安靜的步道上睡去——一樣安穩。不把午睡押在入住時間上,人就鬆了。</div><div class="nap-note">😴 午睡 1:00–2:30——房間若已備妥就用嬰兒床,否則用推車,皆可。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-adult"></div><div class="time-content"><div class="time-title">兼六園</div><div class="time-desc">日本三名園之一。十二月的兼六園,松樹都張起了「雪吊」——一根根繩子從高處放射而下,為的是護住枝椏不被雪壓斷,卻意外成了金澤冬天最美的線條,午後斜光裡尤其好看。庭園主步道好推車,是大人與長輩會看得入神的地方。逛完再回飯店正式入住、用晚餐;還有餘力,旁邊就是金澤城公園。</div><span class="time-tag tag-adult">大人享受</span><span class="time-tag tag-koyo">紅葉/雪吊り</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 加能蟹會席</div><div class="time-desc">十二月,是石川縣產地直送松葉蟹最肥的時節。蟹腳上繫著產地的標籤,鮮甜得不需要多餘的調味——有人專程為了這一口,在這個季節飛來北陸。</div><div class="food-note">🦀 <strong>高級割烹</strong>（Tabelog 3.7+,須訂位）· 加能蟹會席 · 孩子吃治部煮</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第15天</div><div class="day-date">12/4 五 — 茶屋街 + 金箔</div><div class="day-note">茶屋街 + 金箔體驗</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">上午東茶屋街與金箔體驗,下午妙立寺忍者寺。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">東茶屋街</div><div class="time-desc">一整排格子木窗的茶屋,黃昏點起燈籠時最有味道。這是日本保存最完好的藝伎街區,卻比京都祇園安靜許多。大人走進一間老茶屋(志摩)看看當年的模樣;孩子捧著一支貼了金箔、閃閃發亮的霜淇淋。這裡也最合 Jean 和 Hana 的意:金箔保養品、漆器、加賀友禪的布、職人手作的甜點,慢慢逛,是北陸這一段最好逛的街。</div><span class="time-tag tag-adult">靜謐 · 購物</span></div></div>
+      <div class="time-block"><div class="time-label">09:45</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">親手體驗:金箔工藝</div><div class="time-desc">日本九成九的金箔,都出自金澤。薄到只有萬分之一毫米的金,一口氣就能吹散。今天就在箔座或今井,把這層金貼上一雙筷子、一只小盤或木盒——和捏和菓子、染絲帕都不同,這回手裡是金屬的光。長輩也能做一件雅緻的,帶回家擺著。</div><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-kid">孩子最愛</span></div></div>
+      <div class="time-block"><div class="time-label">11:15</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 金澤蛋包飯</div><div class="time-desc">金澤獨有的一道:蛋包飯上擱著炸魚、淋上醬汁,說不上典雅,卻有趣,又對孩子的胃口——只有在這座城吃得到。</div><div class="food-note">🍳 <strong>グリルオーツカ</strong>（Tabelog ~3.6）· 金澤蛋包飯 · 蛋包飯</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">妙立寺「忍者寺」</div><div class="time-desc">別被「忍者寺」騙了,妙立寺裡其實沒有忍者,有的是為了防禦而設的滿屋機關:藏起來的樓梯、會塌的地板、暗門與密道——簡直是 Hana 的夢想樂園,大人也會佩服江戶工匠的心思。需參加導覽,務必先預約。(若孩子更想看 21 世紀美術館那個著名的「泳池」錯覺,換過去也很好;真有體力，兩個都去。)</div><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-book">需預約</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 金澤壽司</div><div class="food-note">🍣 <strong>もりもり寿し</strong>（Tabelog ~3.6）· 喉黑 · 甜蝦</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第16天</div><div class="day-date">12/5 六 — 白川鄉雪村</div><div class="day-note">世界遺產合掌造</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">包車去白川鄉看雪中合掌村(路程抓寬一點),回程 Sora 車上睡。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">驅車前往白川鄉</div><div class="time-desc">從金澤走東海北陸自動車道,順利的話包車一個多小時就到——金澤是離白川鄉最近的據點,這也是為什麼把它放在這裡,而不是繞遠路。不過十二月山區可能落雪或塞車,時間寬寬地抓個 1.5–2 小時才安心。找一位會講中文的司機(Alphard、附兒童座椅)最省事,路上 Sora 也能補眠。<strong>備案:</strong>若遇暴風雪、道路封閉或司機臨時取消,就留在金澤市區——近江町吃蟹、妙立寺、或 21 世紀美術館,一樣是好的一天。</div><span class="time-tag tag-transport">包車</span><span class="time-tag tag-blog">部落格推薦</span></div></div>
+      <div class="time-block"><div class="time-label">10:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">合掌村 + 荻町觀景台</div><div class="time-desc">一棟棟雙手合十般的茅草屋頂,覆著初雪,背後是白頭的山——十二月的白川鄉,真的像翻開了一本童話。沿著村裡的小路慢慢走,登上城山展望台拍那張經典的全景,再進和田家這樣保存完好的老農家,看看雪國人家怎麼過冬。路平,好推車也好揹,長輩會看得很歡喜。</div><span class="time-tag tag-adult">靜謐 · 漫步</span></div></div>
+      <div class="time-block"><div class="time-label">11:45</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">在村裡午餐</div><div class="time-desc">在農家改成的食堂裡,吃飛驒牛串、蕎麥麵,和烤得焦香的五平餅。</div><div class="food-note">🍡 飛驒牛 · 蕎麥 · 五平餅</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">驅車返回 · Sora 午睡</div><div class="time-desc">回金澤的車上,Sora 一下就睡著了(約 1–2:30)。</div><div class="nap-note">😴 返回金澤途中在車上午睡（~1:00–2:30）。</div></div></div>
+      <div class="time-block"><div class="time-label">15:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">回到金澤 — 純休息</div><div class="time-desc">白川鄉這一趟,已經是今天圓滿的全部。回到金澤,下午就留給飯店——泡杯茶、讓孩子放電、大人翻翻今天拍的照片,不必再趕下一個點。</div><span class="time-tag tag-adult">可選</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 香林坊一帶蕎麥 / 關東煮</div><div class="food-note">🍜 <strong>金澤關東煮</strong> 或蕎麥（Tabelog ~3.5）· 當季蟹面關東煮</div></div></div>
+    </div></div>
+</section>
+
+<!-- ============ TOKYO II ============ -->
+<section id="tokyo2" class="section">
+  <div class="dest-header"><div><div class="dest-name">東京 <em>II</em></div><div class="dest-hotel">Park Hyatt（6 晚）→ Prince Park Tower（6 晚）</div></div><div class="dest-kanji">東京</div><div class="dest-dates"><span class="dest-nights">13</span>12/6–19 · 工作節奏</div></div>
+  <div class="intro-card"><div class="intro-title">工作的兩週</div><div class="intro-text">Duke 上午要工作（美國時段的電話會議）,因此工作日的上午保持低調——飯店早餐、行政酒廊、推著嬰兒車到公園散步、與長輩的輕鬆時光。<strong>真正的外出在下午(3–5)</strong>,外加兩個完整的不工作重點日:<strong>迪士尼海洋</strong>與<strong>teamLab Borderless</strong>。阿公阿媽這兩週都在(陪到 12/18 離開、奶奶接棒),因此趁孩子入睡後安排了幾次 <strong>Duke 與 Jean 的兩人約會</strong>,還有一個專門的休息或購物日。</div>
+    <div class="zen-line">家族の時間 — 這兩週的核心,就是好好待在一起。</div></div>
+
+  <!-- Park Hyatt week -->
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第17天</div><div class="day-date">12/6 日 — 移動 + 安頓</div><div class="day-note">金澤 → 東京（不工作）</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">搭新幹線回東京,新宿御苑散步收個尾。</div>
+      <div class="time-block"><div class="time-label">11:30</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">Kagayaki 新幹線 金澤 → 東京</div><div class="time-desc">特地挑接近中午的班次:上車先打開車站買的火車便當,吃飽了,Sora 順勢在車上睡個午覺。直達約兩小時半,醒來差不多就到東京。入住新宿的 Park Hyatt——電影《愛情,不用翻譯》裡那間飯店,五十二樓的天空,把整座東京收在腳下;算準了三點正好辦入住,不必苦等。接下來這一週,Park Hyatt 就是家。</div><span class="time-tag tag-transport">新幹線</span><div class="nap-note">😴 交通日——吃完火車便當,Sora 在新幹線上午睡(約 1:00–2:30),到飯店剛好。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">新宿御苑</div><div class="time-desc">飯店旁就是新宿御苑。這座大公園綠地開闊、好推嬰兒車,十一月底還留著幾分殘秋的顏色。城市的車聲被樹擋在外頭,孩子在草地上奔跑,長輩慢慢散步——回到東京的第一個下午,這樣剛剛好。</div><span class="time-tag tag-both">全家同樂</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 涮涮鍋</div><div class="food-note">🍲 <strong>涮涮鍋</strong>（新宿）· 自己涮,孩子也能動手</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第18天</div><div class="day-date">12/7 一 — ★ 迪士尼海洋</div><div class="day-note">不工作的重點日</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">★ 迪士尼海洋一整天,Sora 中午推車補眠。</div>
+      <div class="time-block"><div class="time-label">08:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">★ 東京迪士尼海洋 — 一整天</div><div class="time-desc">特地挑不用工作的平日。正逢二十五週年的「Sparkling Jubilee」,新區 Fantasy Springs 把冰雪奇緣、長髮公主、彼得潘都搬了進來,兩個孩子都著迷。熱門設施先買 Premier Access,免去排隊的煎熬——帶著兩歲半的 Sora,把力氣留給驚嘆,而不是排隊的隊伍。</div><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-book">約60天前訂票</span></div></div>
+      <div class="time-block"><div class="time-label">12:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">園內午餐 + Sora 推車午睡</div><div class="time-desc">迪士尼海洋的餐意外地好,而且全是合口味的日式。中午找個安靜角落,讓 Sora 在推車上瞇一下——這一覺睡了,下午到晚上的魔法才接得住。</div><div class="nap-note">😴 在嬰兒推車上午睡 ~12:30–2:00。</div><div class="food-note">🥟 餃子熱狗 · 咖哩 · 烏龍麵 · 叉燒包</div></div></div>
+      <div class="time-block"><div class="time-label">19:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">夜間水上秀 → 返回</div><div class="time-desc">看完海上的夜間表演,再搭車回新宿。煙火與燈光散去,孩子在車上已經睡著——這一晚,全家都會睡得很沉很沉。</div><span class="time-tag tag-both">全家同樂</span></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第19天</div><div class="day-date">12/8 二 — 工作日</div><div class="day-note">上午輕鬆 · 下午原宿</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">Duke 上午工作,下午帶 Hana 逛原宿竹下通。</div>
+      <div class="time-block"><div class="time-label">AM</div><div class="time-bar bar-work"></div><div class="time-content"><div class="time-title">上午輕鬆 — Duke 工作</div><div class="time-desc">Duke 要趕美西時段的電話,所以工作日的上午,刻意什麼名勝都不排。飯店的早餐、沿著新宿御苑外圍推一圈嬰兒車、或帶孩子和長輩去泳池泡泡水。都是些錯過也不可惜的小事——把精彩留到下午,日子才不會被工作切碎。</div><span class="time-tag tag-work">上午工作</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">全家午餐 → Sora 午睡</div><div class="time-desc">午餐後,Sora 交給長輩哄睡;Duke 趁這段安靜,把上午的工作收個尾。</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">原宿竹下通</div><div class="time-desc">原宿竹下通,彩虹可麗餅、滿街的角色小店、玩具天堂 Kiddy Land——簡直是 Hana 的夢境,Sora 坐在推車裡也看得目不轉睛。這是今天唯一的正式外出,排在下午,剛好和上午的工作錯開。城市的喧鬧,留給有精神的時候。</div><span class="time-tag tag-kid">孩子最愛</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 迴轉壽司</div><div class="food-note">🍣 <strong>魚べい / 元氣壽司</strong> 澀谷（Tabelog ~3.5）· 迴轉壽司,孩子最愛</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第20天</div><div class="day-date">12/9 三 — 工作日</div><div class="day-note">上午輕鬆 · 下午澀谷天空</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">Duke 上午工作,傍晚上澀谷天空看夜景。</div>
+      <div class="time-block"><div class="time-label">AM</div><div class="time-bar bar-work"></div><div class="time-content"><div class="time-title">上午輕鬆 — Duke 工作</div><div class="time-desc">又是個工作的上午,輕鬆過就好:沿代代木公園的邊緣走走,或乾脆和長輩待在飯店歇著,不排大景點。</div><span class="time-tag tag-work">上午工作</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">午餐 → Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">傍晚澀谷天空</div><div class="time-desc">澀谷天空的頂樓露台,正懸在那個全世界最忙的十字路口上方。趕在日落時分上去,看天色由藍轉紫,腳下的霓虹一盞盞亮起,人潮像河一樣流過斑馬線。要先買指定時段票。大人看的是這座城市的壯闊,孩子單純愛站得高高的——同一片風景,各看各的歡喜。</div><span class="time-tag tag-book">需預約</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 炸豬排</div><div class="food-note">🍤 <strong>まい泉</strong> 青山（Tabelog ~3.6）· 孩子吃豬排咖哩</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第21天</div><div class="day-date">12/10 四 — 工作日</div><div class="day-note">上午輕鬆 · 下午上野</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">上午工作,下午上野;晚上長輩顧孩子,Duke 和 Jean 約會。</div>
+      <div class="time-block"><div class="time-label">AM</div><div class="time-bar bar-work"></div><div class="time-content"><div class="time-title">上午輕鬆 — Duke 工作</div><div class="time-desc">上午只在飯店和附近走動。長輩帶著孩子去吃頓悠閒的早餐,Duke 安心開他的會。</div><span class="time-tag tag-work">上午工作</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">午餐 → Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">上野 — 動物園(熊貓)或科學博物館</div><div class="time-desc">下午到上野。看 Sora 最愛的熊貓,或去國立科學博物館,陪 Hana 站在恐龍骨架下仰望——一個動物園、一個博物館,看當天的心情挑一個就好,不必兩個都趕。</div><span class="time-tag tag-kid">孩子最愛</span></div></div>
+      <div class="time-block"><div class="time-label">18:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">孩子先吃晚餐 · 接著 ★ 兩人約會</div><div class="time-desc">讓孩子跟長輩早些吃飯,等 Sora 睡熟了,Duke 和 Jean 換上像樣的衣服出門。可以上 Park Hyatt 五十二樓的 <strong>New York Grill &amp; Bar</strong>——爵士樂、城市夜景、經典的那個畫面,或到附近西新宿找間安靜的壽司吧台。長輩幫忙守著。</div><span class="time-tag tag-adult">兩人約會</span><div class="food-note">🍢 孩子:早點吃烤雞肉串 / 雞肉丸 · 🥂 大人:New York Grill 或新宿壽司吧台</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第22天</div><div class="day-date">12/11 五 — 輕量工作 + Hana 日</div><div class="day-note">下午哈利波特影城</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">Duke 早收工,下午全家去哈利波特影城。</div>
+      <div class="time-block"><div class="time-label">AM</div><div class="time-bar bar-work"></div><div class="time-content"><div class="time-title">短工作時段 — Duke 早點收工</div><div class="time-desc">Duke 把這週的電話往前集中,週五排得輕一些,好空出下午陪全家玩個大的。孩子上午在飯店輕鬆過,養足精神。</div><span class="time-tag tag-work">上午工作</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">午餐 → Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">14:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">華納兄弟影城東京</div><div class="time-desc">蓋在舊豐島園的原址,車程約半小時。走進斜角巷、揮一揮魔杖、跨上會飛的掃帚——對著迷的 Hana,這裡是真正的魔法世界;Sora 就跟著一位長輩,去玩溫和的部分。訂下午或傍晚的場次,完全不碰工作的上午。</div><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-book">需預約</span></div></div>
+      <div class="time-block"><div class="time-label">19:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 鐵板燒</div><div class="food-note">🔥 鐵板燒——看師傅料理就是最好的娛樂</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第23天</div><div class="day-date">12/12 六 — 不工作 · 休息或購物</div><div class="day-note">自由家庭日</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">彈性日:想休息就休息,想逛街就照 Jean 的方式逛。</div>
+      <div class="time-block"><div class="time-label">—</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">想休息,就真的休息一天</div><div class="time-desc">這天什麼都可以不做。睡到自然醒、泡泡飯店泳池、叫份客房服務、在附近巷弄慢慢晃。連著一週的城市奔波之後,留一個徹底放空的日子,是對全家的體貼——旅行不必每天都精彩,鬆下來的這天,同樣是旅行。</div><span class="time-tag tag-rest">休息</span></div></div>
+      <div class="time-block"><div class="time-label">10:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">或:照 Jean 的方式逛一天</div><div class="time-desc">有興致的話——這才是 Jean 真正喜歡的那種逛街:<strong>東京車站 Character Street 與一番街地下街</strong>、吉祥寺的 Sun Road,或下北澤的小店,在地、有個性、可以慢慢翻,不是大百貨。給 Hana 的可愛小物和手作也逛不完。週末又不用工作,Duke 可以一起,或帶 Sora 過個平行的慢上午。</div><span class="time-tag tag-both">購物 · 樂趣</span><span class="time-tag tag-adult">Jean &amp; Hana</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00（飯店,或外出時用推車）。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">輕鬆的下午 — 還有多少力氣就做多少</div><div class="time-desc">逛個公園、找家咖啡店坐坐,或接著上午繼續晃。完全不排行程——這天唯一的任務,就是好好地鬆。</div><span class="time-tag tag-both">自由安排</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 壽喜燒</div><div class="food-note">🥩 壽喜燒 — Park Hyatt 最後一晚晚餐</div></div></div>
+    </div></div>
+
+  <!-- Prince Park Tower week -->
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第24天</div><div class="day-date">12/13 日 — 換飯店（不工作）</div><div class="day-note">王子大飯店 · 全景套房</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">換到 Prince Park Tower,看東京鐵塔;下午芝公園散步。</div>
+      <div class="time-block"><div class="time-label">11:00</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">移往 Prince Park Tower</div><div class="time-desc">橫越市區,搬進整修後的全景套房(三十二樓,含 Club 權益),拉開窗簾,東京鐵塔就站在眼前。接下來這幾天,Club Lounge 是全家的據點——下午五點半前孩子也能進,點心飲料隨意,長輩待著最自在。</div><span class="time-tag tag-transport">交通</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 在新套房午睡</div><div class="nap-note">😴 午睡 12:30–2:00——入住後第一件事先安頓他。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">芝公園 + 增上寺</div><div class="time-desc">飯店旁就是芝公園與增上寺。古寺的大門前,紅色的東京鐵塔在背後拔地而起,一古一今同框,是東京最經典的一張照片。剛換飯店,下午就輕鬆地安頓、散散步。</div><span class="time-tag tag-both">全家同樂</span></div></div>
+      <div class="time-block"><div class="time-label">18:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">Club Lounge 傍晚時光 + 附近壽司</div><div class="food-note">🍣 飯店周邊壽司店,或 Club Lounge 輕食</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第25天</div><div class="day-date">12/14 一 — ★ teamLab Borderless</div><div class="day-note">不工作重點日 · 麻布台之丘</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">★ teamLab 數位藝術,傍晚看麻布台點燈。</div>
+      <div class="time-block"><div class="time-label">09:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">★ teamLab Borderless</div><div class="time-desc">麻布台之丘裡的 teamLab,是一個沒有地圖、會讓人甘願迷路的數位藝術世界。光與花在牆上流動,孩子伸手去碰,圖案就跟著散開——分不清是你在看作品,還是走進了作品裡。排在不用工作的上午,把手機收起來,跟著孩子一起迷路——這樣的上午,日後想起會比任何照片都清楚。記得先訂指定時段票。</div><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-book">需預約</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">午餐 → Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:30</div><div class="time-bar bar-illum"></div><div class="time-content"><div class="time-title">麻布台 / 六本木之丘節慶燈飾</div><div class="time-desc">十二月中的東京,入夜後處處是燈。麻布台、六本木之丘的欅坂大道,一整排樹掛滿燈飾,盡頭襯著東京鐵塔。京都的夜楓是古典的紅,這裡是都會的光——同樣是冬夜裡的溫暖,換了一種現代的說法。</div><span class="time-tag tag-illum">夜間點燈</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 文字燒</div><div class="food-note">🍳 文字燒——自己在鐵板上煎,動手又好玩,孩子最愛</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第26天</div><div class="day-date">12/15 二 — 工作日</div><div class="day-note">上午輕鬆 · 下午晴空塔</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">上午工作,下午晴空塔水族館;晚上第二次兩人約會。</div>
+      <div class="time-block"><div class="time-label">AM</div><div class="time-bar bar-work"></div><div class="time-content"><div class="time-title">上午輕鬆 — Duke 工作</div><div class="time-desc">工作的上午,跟長輩在 Club Lounge 喝杯咖啡,或到芝公園散散步,不排重點景點。</div><span class="time-tag tag-work">上午工作</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">午餐 → Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">東京晴空塔 + 墨田水族館</div><div class="time-desc">下午到晴空塔。塔下就是墨田水族館,水母在藍光裡漂、企鵝撲通撲通——Sora 看得入神;Hana 則搭電梯直上展望台,把東京踩在腳下。天冷也不怕,大半在室內。</div><span class="time-tag tag-kid">孩子最愛</span></div></div>
+      <div class="time-block"><div class="time-label">18:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">孩子先吃晚餐 · 接著 ★ 兩人約會</div><div class="time-desc">孩子早些吃完、跟長輩留在飯店。Duke 和 Jean 再次出門——附近找間鐵板燒或壽司吧台,或就著窗外那座點亮的東京鐵塔小酌一杯。難得兩個人,輕鬆地過一晚;有了長輩同行,這樣的夜晚才成得了。</div><span class="time-tag tag-adult">兩人約會</span><div class="food-note">🍢 孩子:早點吃蕎麥 / 天婦羅 · 🥂 大人:鐵板燒或壽司吧台</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第27天</div><div class="day-date">12/16 三 — 工作日</div><div class="day-note">上午輕鬆 · 下午壽司體驗</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">上午工作,下午全家做壽司,晚上吃自己做的。</div>
+      <div class="time-block"><div class="time-label">AM</div><div class="time-bar bar-work"></div><div class="time-content"><div class="time-title">上午輕鬆 — Duke 工作</div><div class="time-desc">上午只待飯店和酒廊,把工作處理完。</div><span class="time-tag tag-work">上午工作</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">午餐 → Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">親手體驗:全家做壽司</div><div class="time-desc">下午的壽司體驗課:捏握壽司、捲海苔卷,做完直接吃掉。和先前的和菓子、友禪、金箔都不同,這回的手作是會進肚子的。Hana 認真捲她的卷,Sora 負責把飯團壓得歪歪扭扭——自己做的,總是特別好吃。</div><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-book">需預約</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 吃自己做的 + 烏龍麵</div><div class="food-note">🍣 自己做的壽司 · 🍛 備案烏龍麵 / 咖哩飯</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第28天</div><div class="day-date">12/17 四 — 工作日</div><div class="day-note">上午輕鬆 · 下午台場/未來館</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">上午工作,下午台場未來館玩科學。</div>
+      <div class="time-block"><div class="time-label">AM</div><div class="time-bar bar-work"></div><div class="time-content"><div class="time-title">上午輕鬆 — Duke 工作</div><div class="time-desc">上午在飯店和附近輕鬆過,Duke 開他的會。</div><span class="time-tag tag-work">上午工作</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">午餐 → Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">台場 日本科學未來館</div><div class="time-desc">下午到台場的未來館,玩動手的科學:會走路的機器人、懸在空中的巨大地球儀、各種能伸手操作的展示。難度正適合 Hana 的年紀;Sora 也有專屬的幼兒區,不會被冷落。</div><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-hands">親手體驗</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 拉麵</div><div class="food-note">🍜 台場一帶拉麵（Tabelog ~3.6）· 醬油 / 味噌</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第29天</div><div class="day-date">12/18 五 — 工作日 + 打包</div><div class="day-note">前往箱根前的輕鬆日</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">Duke 在東京最後一段工作,下午打包;阿公阿媽今晚離開、奶奶接棒,一頓飯送舊迎新。</div>
+      <div class="time-block"><div class="time-label">AM</div><div class="time-bar bar-work"></div><div class="time-content"><div class="time-title">上午輕鬆 — Duke 在東京最後一段工作</div><div class="time-desc">在 Club Lounge 慢慢開始這一天,Duke 收尾東京的最後一段工作。今天行李宅配會把大件行李先送往名古屋的 Conrad——又一次,讓我們輕裝去下一站。</div><span class="time-tag tag-work">上午工作</span></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">午餐 → Sora 午睡</div><div class="nap-note">😴 午睡 12:30–2:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">輕鬆的下午 — 打包 + 東京鐵塔樓下</div><div class="time-desc">下午放輕鬆:孩子到隔壁東京鐵塔樓下的水族館和小遊樂設施玩,大人收拾去箱根的過夜小包。在東京的這些日子,慢慢收尾。</div><span class="time-tag tag-both">全家同樂</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">告別東京晚餐 — 會席 / 高級鐵板燒</div><div class="time-desc">今晚的這頓飯有兩層意思:一面為阿公阿媽送行——他們從京都陪到東京,這就要先回家了;一面迎接奶奶,她接著陪我們走箱根與名古屋。一頓豐盛的晚餐,也為這段長長的城市時光畫上句點。明天起,是溫泉、是雪,是旅程後段最鬆軟的日子。</div><div class="food-note">🍱 會席或鐵板燒（Tabelog 3.6+）</div></div></div>
+    </div></div>
+</section>
+
+<!-- ============ HAKONE ============ -->
+<section id="hakone" class="section">
+  <div class="dest-header"><div><div class="dest-name">箱根</div><div class="dest-hotel">強羅花壇 · 別邸東雲套房 · 254㎡</div></div><div class="dest-kanji">箱根</div><div class="dest-dates"><span class="dest-nights">3</span>12/19–22</div></div>
+  <div class="intro-card"><div class="intro-title">皇冠級溫泉旅館（奶奶接棒同行）</div><div class="intro-text">254㎡ 總統套房、私人石造溫泉、房內現做會席。大人:全程最精緻的體驗。孩子:雕刻之森美術館與海盜船。若時間湊巧的私房景點:<strong>湯本檢番</strong>(湯本検番)——一間仍在運作的藝伎屋,在表演日可觀賞藝伎舞蹈並有英文解說,約 ¥2,000——需視排程,請事先確認。</div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第30天</div><div class="day-date">12/19 六 — 抵達</div><div class="day-note">之字形登山電車 + 露天藝術</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">搭車 + 登山電車到箱根,先逛雕刻之森,入住東雲套房。</div>
+      <div class="time-block"><div class="time-label">10:00</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">東京 → 小田原 → 強羅(之字形登山)</div><div class="time-desc">先搭 Nozomi 到小田原,再換箱根登山電車。這條老鐵道為了爬上陡坡,走的是「之」字形——開到底了就換方向倒著上,Hana 最愛這種折返的玄機。沿途楓紅、山澗,慢慢晃上山。含轉乘和候車,實際比帳面久些,帶著孩子別排太趕,把它當成風景的一部分。</div><span class="time-tag tag-transport">交通</span></div></div>
+      <div class="time-block"><div class="time-label">11:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">箱根雕刻之森美術館</div><div class="time-desc">把雕塑擺進山林與草原之間,是箱根最舒服的美術館。Hana 鑽進那座彩繪玻璃塔,陽光透過彩色玻璃灑下來,像走進萬花筒;Sora 在草坪上撒野。大人慢慢看畢卡索館,逛累了就把腳泡進園內的溫泉足湯——看藝術看到一半泡腳,也只有這裡了。午餐就在館內咖啡廳解決。</div><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-hands">藝術體驗</span><div class="food-note">🍜 美術館咖啡廳午餐(吃輕一點,晚上有大會席)</div></div></div>
+      <div class="time-block"><div class="time-label">14:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">入住別邸東雲 · Sora 午睡</div><div class="time-desc">進房安頓。今天上午舟車、又逛了美術館,Sora 就在榻榻米上沉沉睡去(約 2–3:30)。這間別邸東雲是強羅花壇的招牌套房——私人的石造露天溫泉、三溫暖、還有主廚的廚房;接下來三天,旅館本身就是目的地。</div><div class="nap-note">😴 午睡 ~2:00–3:30。</div></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">套房內現做會席</div><div class="time-desc">主廚就在你眼前,一道一道現做。十二月的菜單:松葉蟹、和牛、冬日時蔬,擺盤精緻得讓人捨不得動筷。孩子的餐點事先安排妥當。在自己的套房裡享用這樣一席會席,是這趟最奢侈、也最安靜的一頓。</div><div class="food-note">🍱 套房現做會席 · 和牛 · 松葉蟹</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第31天</div><div class="day-date">12/20 日 — 蘆之湖</div><div class="day-note">海盜船 + 玻璃之森</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">蘆之湖海盜船 + 箱根神社,下午玻璃之森(看時間決定)。</div>
+      <div class="time-block"><div class="time-label">06:30</div><div class="time-bar bar-adult"></div><div class="time-content"><div class="time-title">東雲清晨,在石庭裡</div><div class="time-desc">這間套房,是為了迎接晨光而設計的——天一亮,光便從庭園漫進石湯。值得為它早起一回,趁全家還睡著,獨自泡進溫泉,看霧氣在水面慢慢散開。</div><span class="time-tag tag-adult">大人享受</span></div></div>
+      <div class="time-block"><div class="time-label">09:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">蘆之湖海盜船 + 箱根神社</div><div class="time-desc">一艘華麗的觀光「海盜船」橫越蘆之湖,Hana 興奮得不得了。天氣好時,湖畔那座立在水中的紅色鳥居後方,富士山會悄悄探出白頭——山、湖、鳥居,構成箱根最教人屏息的一幅畫。</div><span class="time-tag tag-kid">孩子最愛</span></div></div>
+      <div class="time-block"><div class="time-label">11:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 甘酒茶屋</div><div class="time-desc">舊東海道旁,一間三百年的茅草茶屋,至今仍燒著地爐。喝一碗熱甘酒暖身,配烤得軟糯的力餅和蕎麥麵——當年往來江戶的旅人,大概也是這樣在此歇腳的。</div><div class="food-note">🍵 <strong>甘酒茶屋</strong>（Tabelog ~3.6）· 甘酒 · 麻糬 · 蕎麥</div></div></div>
+      <div class="time-block"><div class="time-label">12:45</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">返回 · Sora 午睡</div><div class="nap-note">😴 午睡 1:00–2:30——回到套房(或在茶屋以嬰兒車哄睡)。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">箱根玻璃之森美術館</div><div class="time-desc">一座威尼斯玻璃美術館,庭園上方架著一道水晶拱門,陽光一照,折出滿天細碎的光。景色很美,偏大人的品味;庭園夠開闊,孩子也能跑跳。若上午的湖區拖長了,這一站省去也無妨——別邸的溫泉,永遠比多趕一個點誘人。</div><span class="time-tag tag-adult">大人享受</span><span class="time-tag tag-both">庭園適合孩子</span><span class="time-tag tag-blog">部落格推薦</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">套房內會席</div><div class="food-note">🍱 套房內會席</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第32天</div><div class="day-date">12/21 一 — 纜車 + 套房時光</div><div class="day-note">火山谷 + 黑蛋</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">纜車上大涌谷吃黑蛋,下午好好享受套房和私人溫泉。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">箱根空中纜車 → 大涌谷</div><div class="time-desc">纜車緩緩飛越大涌谷,腳下是冒著白煙、帶著硫磺氣味的火山谷,一派洪荒的壯闊。孩子最期待的是那顆黑蛋——用溫泉煮出的黑殼雞蛋,據說吃一顆多活七年。大人看的是遠處的山與晴空下的富士。</div><span class="time-tag tag-kid">黑蛋</span></div></div>
+      <div class="time-block"><div class="time-label">11:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 強羅附近蕎麥</div><div class="food-note">🍜 <strong>初花</strong>風蕎麥（Tabelog ~3.6）· 山藥泥套餐</div></div></div>
+      <div class="time-block"><div class="time-label">12:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡 · 套房最後一個下午</div><div class="time-desc">把最後一個下午,完整地還給這間套房。等 Sora 睡了,再泡一次私人溫泉、看一會兒庭園,什麼也不做。離開強羅花壇之前,把這份安靜,深深記住。</div><div class="nap-note">😴 午睡 12:30–2:00,接著套房靜享時光。</div></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">套房最後一晚會席</div><div class="food-note">🍱 套房內會席</div></div></div>
+    </div></div>
+</section>
+
+<!-- ============ NAGOYA ============ -->
+<section id="nagoya" class="section">
+  <div class="dest-header"><div><div class="dest-name">名古屋</div><div class="dest-hotel">Conrad Nagoya · 全新開幕 · 3 晚</div></div><div class="dest-kanji">名古屋</div><div class="dest-dates"><span class="dest-nights">3</span>12/22–25 · 奶奶 12/25 一同返程</div></div>
+  <div class="intro-card"><div class="intro-title">食物模型、城與聖誕</div><div class="intro-text">手作重點:<strong>郡上八幡食物模型製作</strong>——就在這項塑膠食品模型工藝的發源地體驗。再加上金鯱名古屋城、<strong>則武之森</strong>冬季點燈的私房夜晚,以及一個輕鬆的平安夜,為奶奶送行。美食是名古屋飯——鰻魚飯三吃、味噌豬排、手羽先。每天都保有午睡。</div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第33天</div><div class="day-date">12/22 一 — 抵達 + 名古屋城</div><div class="day-note">名古屋城 + 則武之森點燈</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">搭車到名古屋吃鰻魚飯三吃,下午名古屋城 + 則武之森點燈。</div>
+      <div class="time-block"><div class="time-label">09:00</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">箱根 → 名古屋(Nozomi 經小田原)</div><div class="time-desc">Nozomi 約一小時二十分。Conrad Nagoya 直通榮站,落在三十一到四十一樓,房間望得見名古屋城的金鯱。Sora 在車上小睡一會兒。這是這趟最新開幕的飯店,也是奶奶同行的最後一站。</div><span class="time-tag tag-transport">新幹線</span></div></div>
+      <div class="time-block"><div class="time-label">12:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 鰻魚飯三吃</div><div class="time-desc">名古屋的招牌——鰻魚飯三吃。烤得焦香的鰻魚鋪在飯上,先嚐原味,再加蔥花山葵,最後澆上高湯做成茶泡飯。一碗飯三種吃法,這種「自己變花樣」的儀式,孩子覺得新鮮極了。熱門店要訂位,或早點去排。</div><div class="food-note">🍚 <strong>あつた蓬莱軒</strong>（1873 年創業本店,Tabelog ~3.8）或榮附近的 <strong>いば昇</strong>（比較好排）</div></div></div>
+      <div class="time-block"><div class="time-label">13:30</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">入住 · Sora 午睡</div><div class="nap-note">😴 午睡 1:30–3:00。</div></div></div>
+      <div class="time-block"><div class="time-label">15:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">名古屋城 + 本丸御殿</div><div class="time-desc">屋脊上的金鯱在陽光下閃著光。武士的盔甲、重建得金碧輝煌的本丸御殿——Hana 又進入了武士模式,在京都聽過的故事,在這裡都立體了起來。大人看的是御殿裡的障壁畫,奶奶在開闊的園區裡慢慢散步,各得其所。</div><span class="time-tag tag-both">全家同樂</span></div></div>
+      <div class="time-block"><div class="time-label">17:30</div><div class="time-bar bar-illum"></div><div class="time-content"><div class="time-title">則武之森(私房景點)</div><div class="time-desc">車站旁一片綠意盎然的舊窯園區,紅磚的老廠房、煙囪,是 Noritake 陶瓷的發源地。十二月入夜後,這裡有一場安靜的冬季點燈,沒有大景點的人潮,是當地家庭才知道的去處。和白天的金鯱大城是兩種味道——一個壯闊,一個沉靜。晚餐就在附近吃。</div><span class="time-tag tag-illum">夜間點燈</span><div class="food-note">🍗 晚餐 — 手羽先 <strong>山ちゃん / 風來坊</strong>（榮）</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第34天</div><div class="day-date">12/23 二 — ★ 食物模型日</div><div class="day-note">郡上八幡食物模型製作</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">★ 包車去郡上八幡做食物模型(路程抓寬),下午回名古屋休息。</div>
+      <div class="time-block"><div class="time-label">09:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">★ 郡上八幡食物模型工坊</div><div class="time-desc">你在日本餐廳櫥窗看過的那些以假亂真的菜——塑膠食品模型,發源地就是郡上八幡(包車順利約一小時,山路遇壞天氣會更久)。在 Sample 工房,親手做一份蠟製的天婦羅、一片「正在落下」的萵苣,逼真得不可思議。這大概是整趟最對 Hana 和 Sora 胃口的一項,各自帶一個回家。這座清流穿城而過的水鄉小鎮,本身也很好逛。</div><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-book">預約 · 包車</span></div></div>
+      <div class="time-block"><div class="time-label">11:45</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">郡上午餐 — 蕎麥 / 香魚</div><div class="food-note">🍜 郡上蕎麥 · 香魚定食</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">驅車返回 · Sora 午睡</div><div class="time-desc">從郡上回程的車上 Sora 就睡了,大約 1–2:30。</div><div class="nap-note">😴 午睡 1:00–2:30——從郡上回程在車上睡。</div></div></div>
+      <div class="time-block"><div class="time-label">15:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">輕鬆的下午 — 榮或回飯店休息</div><div class="time-desc">郡上的上午就是今天的全部。回到市區,下午刻意放輕鬆:孩子在 Conrad 放電,或還有餘力,就到榮和久屋大通公園走走。不排行程——一個好好玩過的上午,已經足夠。</div><span class="time-tag tag-rest">輕鬆</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 味噌豬排 / 鐵板</div><div class="food-note">🍤 <strong>矢場とん</strong> 味噌豬排（Tabelog ~3.5）· 鐵板燒</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第35天</div><div class="day-date">12/24 三 — 名古屋平安夜</div><div class="day-note">輕鬆日 · 餞別晚宴</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">平安夜:上午磁浮鐵道館,下午榮/大須逛街看燈,晚上為奶奶餞別。</div>
+      <div class="time-block"><div class="time-label">09:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">磁浮 · 鐵道館</div><div class="time-desc">又一個 Sora 會捨不得走的地方——磁浮鐵道館,有駕駛模擬器、有創下世界紀錄的磁浮列車一字排開。平安夜的上午待在室內,暖和又輕鬆,對長輩也友善。(或改去名古屋港水族館,看孩子想去哪邊。)</div><span class="time-tag tag-kid">Sora：火車！</span><span class="time-tag tag-hands">親手體驗</span></div></div>
+      <div class="time-block"><div class="time-label">11:45</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 味噌豬排</div><div class="food-note">🍤 <strong>矢場とん</strong>（Tabelog ~3.5）· 味噌豬排 · 炸蝦</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="nap-note">😴 午睡 1:00–2:30。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">榮 &amp; 大須 — 和長輩最後一次逛街</div><div class="time-desc">輕鬆的下午,陪奶奶做這趟最後一次逛街:大須商店街有頂篷、熱鬧,Hana 會喜歡;或就近逛榮一帶。傍晚順道看 Oasis 21 那座「水的宇宙船」亮起節慶的燈——把平安夜的氣氛,慢慢醞釀起來。為三代同行這一段,畫上一個輕鬆又有節慶味的句點。</div><span class="time-tag tag-both">購物 · 樂趣</span><span class="time-tag tag-illum">節慶燈飾</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">平安夜 — 奶奶餞別晚宴</div><div class="time-desc">在 Conrad 吃一頓特別的晚餐。這是奶奶飛回家前、一家人完整在一起的最後一晚——這一路從箱根到名古屋,她陪著看了雪村、泡了溫泉,這些笑聲與照片,都在這頓飯裡了。讓 Hana 和 Sora 拆一份聖誕禮物,給這段三代同行的旅程,一個溫暖的句點。</div><div class="food-note">🎄 Conrad 聖誕會席或鐵板燒</div></div></div>
+    </div></div>
+</section>
+
+
+<!-- ============ NISEKO ============ -->
+<section id="niseko" class="section">
+  <div class="dest-header"><div><div class="dest-name">新雪谷</div><div class="dest-hotel">Park Hyatt Niseko Hanazono · 6 晚</div></div><div class="dest-kanji">ニセコ</div><div class="dest-dates"><span class="dest-nights">6</span>12/25–31 · 旺季 · 跨年</div></div>
+  <div class="intro-card"><div class="intro-title">粉雪壓軸</div><div class="intro-text">六天把滑雪與<strong>花園滑雪場周邊的非滑雪探險</strong>交錯:雪上泛舟、雪橇、Milk Kobo 牧場甜點、二世谷就近走走,以及暴風雪日的純室內備案(Galaxy of Kidz 室內樂園、套房溫泉)。想上滑雪課隨時都有,但絕非每日義務——有充足的時間單純玩雪,並在羊蹄山下泡溫泉。在這裡過聖誕,返程途中在空中跨年。</div>
+    <div class="zen-line">逍遙 — 玩得盡興,才撐得起其他一切。</div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第36天</div><div class="day-date">12/25 四 — 聖誕 · 北上</div><div class="day-note">名古屋 → 新千歲 → 新雪谷</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">聖誕北上:上午和奶奶道別,下午飛新雪谷(接駁遇雪會久)。</div>
+      <div class="time-block"><div class="time-label">07:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">Conrad Nagoya 的聖誕早晨 · 拆禮物</div><div class="time-desc">聖誕節的早晨,孩子在 Conrad 的房裡拆禮物,眼睛亮晶晶。早餐後,和奶奶在飯店或機場道別——擁抱的時候,Hana 大概會有點捨不得。</div><span class="time-tag tag-both">聖誕早晨</span></div></div>
+      <div class="time-block"><div class="time-label">~13:15</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">ANA 名古屋 → 新千歲(CTS)</div><div class="time-desc">飛行約一小時二十分,Sora 在機上補眠。落地新千歲,Park Hyatt 專車往二世谷駛去——順暢約一個半小時,遇雪常拉到兩個半小時,時間寬寬地抓。窗外的世界,從都市一路換成純白。傍晚抵達,旅程的最後一章,從雪開始。</div><span class="time-tag tag-book">待預訂</span><span class="time-tag tag-transport">航班</span><div class="nap-note">😴 交通日——Sora 在飛機與接駁車上午睡。</div></div></div>
+      <div class="time-block"><div class="time-label">19:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">Park Hyatt Niseko 的聖誕晚餐</div><div class="time-desc">北海道海鮮的聖誕大餐,蟹、干貝、和牛輪番上桌。窗外,雪中的羊蹄山第一次露臉——那座被稱作「蝦夷富士」的圓錐雪峰,接下來幾天,會一直靜靜地陪著我們。</div><div class="food-note">🦀 北海道螃蟹 · 干貝 · 和牛</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第37天</div><div class="day-date">12/26 五 — 滑雪首日</div><div class="day-note">爸媽輪流上課 + 玩雪</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">滑雪首日:Hana 上兒童團、爸媽輪流上課(輪流顧 Sora);下午玩雪胎。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">滑雪課 + Kids Club</div><div class="time-desc">第一天,慢慢進入狀況。Hana 已經會滑了,加入 NISS 的兒童團(七到十四歲,教練幫每個孩子戴 GPS,家長安心),正好繼續精進。Sora 還小,沒有保母的時候,就靠 Duke 和 Jean <strong>輪流上課</strong>——一個上私人課,另一個顧著 Sora(送 Kids Club 或陪他玩雪),下一節再換手。兩人程度相當,都還在練「自然轉彎」這一關,一對一的教練最能讓人踏實進步。二世谷的雪細得像粉,連跌倒都是軟的。</div><span class="time-tag tag-kid">孩子 · 課程</span><span class="time-tag tag-adult">爸媽輪流上課</span><span class="time-tag tag-book">2026春預訂</span></div></div>
+      <div class="time-block"><div class="time-label">12:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">雪場午餐 — 湯咖哩</div><div class="time-desc">在 Hanazono EDGE 吃午餐,順道把 Sora 接回來。一碗熱湯咖哩下肚,雪地裡凍紅的手腳又暖了過來。</div><div class="food-note">🍛 湯咖哩 · 拉麵 · 成吉思汗烤羊肉</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="nap-note">😴 雪場午餐後午睡 1:00–2:30。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">花園雪胎樂園</div><div class="time-desc">第一個下午,全家一起輕鬆玩雪。Sora 玩過雪、一點都不怕,踩進雪裡就忙著挖、忙著丟,咯咯笑個不停——看他玩得開心,大人也鬆了。</div><span class="time-tag tag-kid">孩子最愛</span></div></div>
+      <div class="time-block"><div class="time-label">18:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">套房溫泉 + 北海道晚餐</div><div class="food-note">🦀 飯店北海道料理;孩子早點睡</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第38天</div><div class="day-date">12/27 六 — 非滑雪探險</div><div class="day-note">雪上泛舟 + 雪橇</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">不滑雪日:雪上泛舟 + 雪橇,午餐 Milk 工房,下午泡湯。</div>
+      <div class="time-block"><div class="time-label">09:00</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">花園雪上活動</div><div class="time-desc">今天不滑雪,純粹玩。花園雪場最受歡迎的<strong>雪上泛舟</strong>——雪地牽引的橡皮艇,一路尖叫一路笑;還有<strong>馬拉(或「馴鹿」)雪橇</strong>,鈴聲叮噹,像把聖誕卡片開進了現實。Sora 玩溫和的雪橇和雪胎,Hana 挑戰泛舟。不必為了「會滑雪」而滑雪,玩得開心,才是雪場真正的意義。</div><span class="time-tag tag-kid">孩子最愛</span><span class="time-tag tag-hands">親手體驗</span><span class="time-tag tag-blog">部落格推薦</span></div></div>
+      <div class="time-block"><div class="time-label">11:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — Niseko Milk 工房</div><div class="time-desc">當地人很愛的高橋牧場:現烤披薩、奶香濃得化不開的泡芙和霜淇淋,一邊吃一邊望著羊蹄山。日本家庭的口袋名單,帶孩子來最自在。</div><div class="food-note">🥛 Milk 工房 — 披薩 · 泡芙 · 霜淇淋</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="nap-note">😴 午睡 1:00–2:30。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">比羅夫村散步 + 溫泉</div><div class="time-desc">逛逛比羅夫村的小店,捧一杯熱可可暖手,再回套房,泡進那池望得見羊蹄山的私人溫泉。雪在窗外靜靜地下,湯在身邊微微地冒煙——一個真正放鬆的下午,不過如此。</div><span class="time-tag tag-rest">溫泉</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 比羅夫村出門吃</div><div class="time-desc">出門吃一晚:比羅夫的居酒屋,或一家螃蟹海鮮店。請禮賓部訂位並安排接駁,放心小酌。雪夜裡的一頓熱飯,格外暖。</div><div class="food-note">🦀 比羅夫居酒屋 / 螃蟹（禮賓部,Tabelog 3.5+）</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第39天</div><div class="day-date">12/28 日 — 滑雪日</div><div class="day-note">滑雪課 + 全家滑雪</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">第二次滑雪課,爸媽輪流繼續練轉彎;下午全家一起滑。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">滑雪課 + 課程</div><div class="time-desc">Hana 第二堂團體課,這時已經看得出明顯的進步,雪道上越來越穩。Duke 和 Jean 一樣<strong>輪流上第二堂私人課</strong>,接著前一天繼續打磨那個轉彎——前一天有了基礎,今天往往就開竅了。沒上課的那個就帶著 Sora,送 Kids Club 或陪他在雪地裡玩。</div><span class="time-tag tag-kid">Hana：兒童團</span><span class="time-tag tag-adult">爸媽輪流上課</span></div></div>
+      <div class="time-block"><div class="time-label">12:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">雪場午餐</div><div class="food-note">🍜 山腳的拉麵 / 成吉思汗烤羊肉</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="nap-note">😴 午睡 1:00–2:30。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">全家一起滑雪 / 玩雪</div><div class="time-desc">下午,Hana 拉著你到花園的緩坡上,把本事通通獻寶一遍,滑得有模有樣;有了上午的課,你大概也能跟著她滑一小段了。陪她滑上一個鐘頭,再一起喝杯熱可可——這雪場上的一小時,是她的高光時刻。</div><span class="time-tag tag-both">全家同樂</span></div></div>
+      <div class="time-block"><div class="time-label">18:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">套房溫泉 + 北海道晚餐</div><div class="food-note">🦀 飯店北海道料理</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第40天</div><div class="day-date">12/29 一 — 二世谷悠閒日</div><div class="day-note">就近走走 · 不遠行</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">不遠行的一天:就近玩雪、逛村或試一項在地雪上活動;午睡照常。</div>
+      <div class="time-block"><div class="time-label">09:30</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">二世谷就近探索</div><div class="time-desc">滑了幾天,今天讓腿歇歇,也不遠行——洞爺湖、小樽來回都太遠,反而把一天耗在車上。就在二世谷一帶找點輕鬆的事:換一座鄰近雪場(Annupuri、Niseko Village)感受不同的坡、試一趟<strong>狗拉雪橇</strong>、或到京極町的<strong>ふきだし公園</strong>看羊蹄山湧泉、逛逛比羅夫與道之驛的小店。出發前爬一下部落格,看當季還有什麼新鮮玩法——這天刻意留得鬆,讓你們隨興挑。</div><span class="time-tag tag-both">全家同樂</span><span class="time-tag tag-blog">部落格挑玩法</span></div></div>
+      <div class="time-block"><div class="time-label">11:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">午餐 — 就近吃</div><div class="food-note">🍜 比羅夫拉麵 / 湯咖哩,或 Milk 工房</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="nap-note">😴 午睡 1:00–2:30——回套房好好睡,不必在車上。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">午後玩雪或泡湯</div><div class="time-desc">睡飽了,下午再陪孩子在飯店附近玩玩雪,或乾脆回套房泡那池望著羊蹄山的溫泉。一個不趕的下午,正是二世谷最舒服的樣子。</div><span class="time-tag tag-rest">溫泉</span><div class="food-note">🍲 飯店晚餐或客房服務</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第41天</div><div class="day-date">12/30 二 — 最後滑雪 / 玩雪日</div><div class="day-note">自選：滑雪或玩雪</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">最後滑雪/玩雪自選,下午打包 + 泡最後一次溫泉。</div>
+      <div class="time-block"><div class="time-label">08:30</div><div class="time-bar bar-kid"></div><div class="time-content"><div class="time-title">最後一堂課,或堆雪人 + Galaxy of Kidz</div><div class="time-desc">最後一個整天,怎麼過由你們決定:Hana 可以再上一堂課把技術收尾,大人想的話也能再輪一堂、把轉彎練熟;或者誰都不上課,純粹玩雪——堆雪人、打雪仗,遇上暴風雪就躲進 Galaxy of Kidz 室內樂園。不一定要滑雪,這趟旅行從不勉強誰。</div><span class="time-tag tag-kid">孩子最愛</span></div></div>
+      <div class="time-block"><div class="time-label">12:00</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">雪場 / 村裡午餐</div><div class="food-note">🍛 湯咖哩 · 拉麵</div></div></div>
+      <div class="time-block"><div class="time-label">13:00</div><div class="time-bar bar-rest"></div><div class="time-content"><div class="time-title">Sora 午睡</div><div class="nap-note">😴 午睡 1:00–2:30。</div></div></div>
+      <div class="time-block"><div class="time-label">15:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">輕鬆打包的下午 + 溫泉</div><div class="time-desc">放輕鬆的下午:把回家的行李慢慢理好,再在羊蹄山下,泡一次全家一起的溫泉。明天,就要飛越太平洋回家了——把這片雪、這座山,好好看進眼裡。</div><span class="time-tag tag-rest">溫泉</span></div></div>
+      <div class="time-block"><div class="time-label">18:30</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">晚餐 — 北海道大餐</div><div class="food-note">🦀 告別新雪谷的螃蟹 / 壽司晚餐</div></div></div>
+    </div></div>
+
+  <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><div class="day-number">第42–43天</div><div class="day-date">12/31 三 — 跨年 · 返程</div><div class="day-note">下山 → 新千歲 → 洛杉磯</div><div class="day-toggle">▶</div></div>
+    <div class="day-body">
+      <div class="day-tldr">從容下山(小樽可順路),下午飛機回程,在太平洋上空跨年。</div>
+      <div class="time-block"><div class="time-label">08:00</div><div class="time-bar bar-both"></div><div class="time-content"><div class="time-title">從容退房 · 下山往機場</div><div class="time-desc">航班下午一點四十分從新千歲起飛,二世谷到機場約兩小時車程,今天就不滑雪了——好好吃頓早餐、再看一眼羊蹄山,約八點半從容退房下山。若起得早、時間寬裕,小樽正好在往機場的路上,可順道停一下:看看運河、玻璃工房,吃一頓海鮮當作這趟最後的北海道味道(不勉強,趕不及就直奔機場)。Hana 這一週真的成了會滑雪的孩子,帶著這身本事回家。</div><span class="time-tag tag-both">全家同樂</span><span class="time-tag tag-blog">小樽順路可選</span></div></div>
+      <div class="time-block"><div class="time-label">13:40</div><div class="time-bar bar-transport"></div><div class="time-content"><div class="time-title">ANA 新千歲 → 成田 → 洛杉磯(商務艙)</div><div class="time-desc">NH2154 十三點四十分飛成田,轉 NH6 回洛杉磯,因為換日線的緣故,十二月三十一日上午九點五十分就到家。Sora 在第一段航程睡去。飛機在太平洋上空,跨過這一年的午夜。</div><span class="time-tag tag-transport">返程</span><div class="nap-note">😴 交通日——Sora 在 CTS→NRT 航段午睡。</div></div></div>
+      <div class="time-block"><div class="time-label">✦</div><div class="time-bar bar-food"></div><div class="time-content"><div class="time-title">在 37,000 英尺上跨年</div><div class="time-desc">Wong 一家四十三晚的旅程,在它開始的地方畫下句點——一架 ANA 的 Dreamliner 上。窗外,也許正有跨年的煙火在某座城市綻放;機艙裡,孩子睡著了,大人輕輕碰一下杯。從東京的紅葉,到二世谷的雪,這一路的團聚與安頓,都成了往後會一再想起的事。明けましておめでとう——新年快樂。</div><span class="time-tag tag-food">✨ 跨年</span></div></div>
+    </div></div>
+</section>
+
+</main>
+
+<script>
+function showSection(e, id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  e.target.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.nav').offsetTop - 10, behavior: 'smooth' });
+}
+function toggleDay(header) {
+  header.nextElementSibling.classList.toggle('open');
+  header.querySelector('.day-toggle').classList.toggle('open');
+}
+const CK = 'wong-japan-2026-checklist-v3';
+function loadChecks() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(CK) || '{}'); } catch(e) {}
+  document.querySelectorAll('.check-item').forEach(item => {
+    if (saved[item.dataset.id]) item.classList.add('done');
+    item.addEventListener('click', () => { item.classList.toggle('done'); saveChecks(); updateProgress(); });
+  });
+  updateProgress();
+}
+function saveChecks() {
+  const state = {};
+  document.querySelectorAll('.check-item').forEach(item => { state[item.dataset.id] = item.classList.contains('done'); });
+  try { localStorage.setItem(CK, JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const items = document.querySelectorAll('.check-item');
+  const done = document.querySelectorAll('.check-item.done').length;
+  const pct = items.length ? Math.round(done / items.length * 100) : 0;
+  const fill = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = done + ' of ' + items.length + ' complete · ' + pct + '%';
+}
+document.querySelectorAll('.section').forEach(sec=>{
+  if (sec.id === 'overview' || sec.id === 'checklist') return;
+  const first = sec.querySelector('.day-card .day-header');
+  if(first){ first.nextElementSibling.classList.add('open'); first.querySelector('.day-toggle').classList.add('open'); }
+});
+loadChecks();
+</script>
+</body>
+</html>
